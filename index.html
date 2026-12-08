@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>8-DEKABR • Constitution Day of the Republic of Uzbekistan</title>
+  <!-- Google Fonts: Inter & Space Grotesk for refined Apple-keynote typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #050a18;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #f59e0b;
+      --glass-bg: rgba(15, 23, 42, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-highlight: rgba(255, 255, 255, 0.25);
+      --text-primary: #f8fafc;
+      --text-secondary: rgba(226, 232, 240, 0.78);
+      --text-muted: rgba(148, 163, 184, 0.75);
+      --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       DYNAMIC ANIMATED BACKGROUND LAYERS
+       ========================================================================== */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transition: background 1.4s var(--ease-cinematic);
+    }
+
+    /* Slowly drifting radial orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.52;
+      transition: background 1.6s var(--ease-cinematic), transform 1.6s var(--ease-cinematic);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 820px;
+      max-height: 820px;
+      top: -18%;
+      left: -12%;
+      background: radial-gradient(circle, var(--orb-color-1, #0ea5e9), transparent 70%);
+      animation: floatOrbOne 22s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 54vw;
+      height: 54vw;
+      max-width: 780px;
+      max-height: 780px;
+      bottom: -22%;
+      right: -10%;
+      background: radial-gradient(circle, var(--orb-color-2, #d97706), transparent 70%);
+      animation: floatOrbTwo 26s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: 32%;
+      left: 36%;
+      background: radial-gradient(circle, var(--orb-color-3, #1d4ed8), transparent 72%);
+      opacity: 0.35;
+      animation: floatOrbThree 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(8%, 10%, 0) scale(1.14); }
+    }
+
+    @keyframes floatOrbTwo {
+      0% { transform: translate3d(0, 0, 0) scale(1.06); }
+      100% { transform: translate3d(-9%, -8%, 0) scale(0.94); }
+    }
+
+    @keyframes floatOrbThree {
+      0% { transform: translate3d(-5%, 4%, 0) scale(0.95); }
+      100% { transform: translate3d(7%, -6%, 0) scale(1.12); }
+    }
+
+    /* Subtle volumetric light rays */
+    .light-rays {
+      position: absolute;
+      inset: -30%;
+      background: conic-gradient(
+        from 210deg at 50% 20%,
+        transparent 0deg,
+        rgba(255, 255, 255, 0.03) 25deg,
+        transparent 55deg,
+        rgba(56, 189, 248, 0.04) 90deg,
+        transparent 130deg,
+        rgba(245, 158, 11, 0.035) 175deg,
+        transparent 220deg
+      );
+      animation: rotateRays 48s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes rotateRays {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Subtle noise / grain & vignette for filmic depth */
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 35%, rgba(2, 6, 17, 0.78) 100%);
+    }
+
+    #particleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       APP SHELL (TOP BAR, STAGE, BOTTOM BAR)
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(14px, 2.4vh, 28px) clamp(16px, 3.5vw, 48px);
+    }
+
+    /* Top Header Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      z-index: 10;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #f59e0b);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+      animation: pulseDot 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    /* 10-Segment Interactive Progress Bar */
+    .progress-track {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 440px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .progress-segment {
+      position: relative;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.25s ease, background 0.3s ease, height 0.25s ease;
+    }
+
+    .progress-segment:hover {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .progress-segment::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.55s var(--ease-cinematic);
+    }
+
+    .progress-segment.completed::after,
+    .progress-segment.active::after {
+      transform: scaleX(1);
+    }
+
+    .progress-segment.active {
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Monospace / Tabular Page Counter */
+    .page-counter {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      font-family: 'Space Grotesk', 'Inter', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .page-counter span.total {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       PRESENTATION STAGE & SLIDES
+       ========================================================================== */
+    .stage-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(8px, 1.5vh, 20px) 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 26px, 0) scale(0.96);
+      filter: blur(12px);
+      transition:
+        opacity 0.8s var(--ease-cinematic),
+        transform 0.85s var(--ease-cinematic),
+        filter 0.8s var(--ease-cinematic),
+        visibility 0s linear 0.85s;
+      will-change: transform, opacity, filter;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
+      transition:
+        opacity 0.85s var(--ease-cinematic),
+        transform 0.9s var(--ease-cinematic),
+        filter 0.85s var(--ease-cinematic),
+        visibility 0s linear 0s;
+    }
+
+    .slide.exit-prev {
+      opacity: 0;
+      transform: translate3d(-45px, 0, 0) scale(0.95);
+      filter: blur(10px);
+    }
+
+    .slide.exit-next {
+      opacity: 0;
+      transform: translate3d(45px, 0, 0) scale(0.95);
+      filter: blur(10px);
+    }
+
+    /* --------------------------------------------------------------------------
+       HERO SLIDE (CHAPTER 01 — 8-DEKABR)
+       -------------------------------------------------------------------------- */
+    .hero-layout {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 76vh;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(24px, 5vw, 64px);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.46;
+      transform: scale(1.03);
+      transition: transform 14s ease-out;
+    }
+
+    .slide.active .hero-bg-media img {
+      transform: scale(1.14);
+    }
+
+    .hero-bg-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(7, 15, 36, 0.35) 0%, rgba(4, 9, 24, 0.86) 100%),
+        linear-gradient(180deg, rgba(5, 10, 24, 0.45) 0%, rgba(5, 10, 24, 0.85) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-glow-ring {
+      position: absolute;
+      width: clamp(260px, 42vw, 520px);
+      height: clamp(260px, 42vw, 520px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(245, 158, 11, 0.14) 45%, transparent 72%);
+      filter: blur(36px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(3.3rem, 9.5vw, 7.6rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 15%, #bae6fd 52%, #fcd34d 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 20px 60px rgba(56, 189, 248, 0.25);
+      margin: 14px 0 18px;
+    }
+
+    /* Interactive 3D Golden Constitution Book Showcase (Page 01) */
+    .constitution-book-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 18px;
+      perspective: 1100px;
+    }
+
+    .constitution-book {
+      position: relative;
+      display: flex;
+      width: clamp(270px, 38vw, 370px);
+      height: clamp(148px, 19vw, 182px);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0c4a6e 0%, #075985 45%, #0369a1 100%);
+      border: 2px solid rgba(251, 191, 36, 0.72);
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.65),
+        0 0 36px rgba(245, 158, 11, 0.28),
+        inset 0 0 0 4px rgba(15, 23, 42, 0.45);
+      transform: rotateX(14deg) rotateY(-4deg);
+      transition: transform 0.65s var(--ease-spring), box-shadow 0.65s ease;
+      cursor: pointer;
+    }
+
+    .constitution-book:hover {
+      transform: rotateX(4deg) rotateY(0deg) translateY(-5px) scale(1.03);
+      box-shadow:
+        0 30px 64px rgba(0, 0, 0, 0.72),
+        0 0 48px rgba(56, 189, 248, 0.42);
+    }
+
+    .book-spine {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 50%;
+      width: 10px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(2, 6, 23, 0.65), rgba(251, 191, 36, 0.55), rgba(2, 6, 23, 0.65));
+      z-index: 3;
+    }
+
+    .book-leaf {
+      flex: 1;
+      margin: 7px;
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: inset 0 0 14px rgba(180, 83, 9, 0.16);
+    }
+
+    .book-leaf.left {
+      border-radius: 8px 3px 3px 8px;
+      margin-right: 2px;
+      border-right: 1px solid rgba(180, 83, 9, 0.22);
+    }
+
+    .book-leaf.right {
+      border-radius: 3px 8px 8px 3px;
+      margin-left: 2px;
+    }
+
+    .book-crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0369a1;
+    }
+
+    .book-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(11px, 1.15vw, 13.5px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    .book-verse {
+      font-size: clamp(9.5px, 0.95vw, 11px);
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .book-stamp {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #b45309;
+      text-transform: uppercase;
+    }
+
+    /* --------------------------------------------------------------------------
+       EDITORIAL SPLIT CHAPTER LAYOUT (CHAPTERS 02 — 10)
+       -------------------------------------------------------------------------- */
+    .chapter-card {
+      width: 100%;
+      height: 100%;
+      max-height: 75vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(20px, 3.5vw, 52px);
+      align-items: center;
+      padding: clamp(20px, 3.4vw, 46px);
+      border-radius: 32px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow:
+        0 32px 84px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .chapter-card.reverse {
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .chapter-card.reverse .chapter-media {
+      order: -1;
+    }
+
+    .chapter-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      padding: 4px;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-pill .uz-sub {
+      color: #fcd34d;
+      opacity: 0.92;
+    }
+
+    .chapter-title {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-size: clamp(2rem, 4.1vw, 3.7rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .chapter-subtitle {
+      font-size: clamp(1rem, 1.45vw, 1.28rem);
+      font-weight: 500;
+      color: #bae6fd;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .chapter-desc {
+      font-size: clamp(0.92rem, 1.08vw, 1.06rem);
+      line-height: 1.68;
+      color: var(--text-secondary);
+      max-width: 54ch;
+      margin-bottom: 24px;
+    }
+
+    .chapter-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    /* Cinematic Media Frame with Ken Burns Zoom */
+    .chapter-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      max-height: 60vh;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    .chapter-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      transition: transform 14s ease-out;
+      will-change: transform;
+    }
+
+    .slide.active .chapter-media img {
+      transform: scale(1.13);
+    }
+
+    .chapter-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, transparent 62%, rgba(4, 9, 24, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    .media-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(248, 250, 252, 0.85);
+      pointer-events: none;
+    }
+
+    /* Staggered Entrance Animations when .slide.active triggers */
+    .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stagger-media {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition: opacity 0.75s var(--ease-cinematic), transform 0.8s var(--ease-cinematic);
+    }
+
+    .stagger-media {
+      transform: scale(0.95) translate3d(0, 16px, 0);
+    }
+
+    .slide.active .stagger-1 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.12s; }
+    .slide.active .stagger-2 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.22s; }
+    .slide.active .stagger-3 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.32s; }
+    .slide.active .stagger-4 { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 0.42s; }
+    .slide.active .stagger-media { opacity: 1; transform: scale(1) translate3d(0, 0, 0); transition-delay: 0.24s; }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 132px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        transform 0.25s var(--ease-spring),
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        opacity 0.3s ease;
+    }
+
+    .nav-btn-back {
+      background: rgba(15, 23, 42, 0.52);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .nav-btn-back:hover:not(:disabled) {
+      background: rgba(30, 41, 59, 0.78);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateX(-3px);
+    }
+
+    .nav-btn-back:disabled {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-10px);
+    }
+
+    .nav-btn-next {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(226, 232, 240, 0.92));
+      color: #060d1f;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .nav-btn-next:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 38px rgba(56, 189, 248, 0.42);
+    }
+
+    .nav-btn-next:active {
+      transform: scale(0.98);
+    }
+
+    .nav-btn-next.finish-mode {
+      background: linear-gradient(135deg, #38bdf8 0%, #f59e0b 100%);
+      color: #040814;
+      font-weight: 700;
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 36px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Chapter Dots in Center */
+    .chapter-dots {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.35s var(--ease-cinematic);
+    }
+
+    .dot-btn:hover {
+      background: rgba(255, 255, 255, 0.65);
+      transform: scale(1.25);
+    }
+
+    .dot-btn.active {
+      width: 26px;
+      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+    }
+
+    /* ==========================================================================
+       CELEBRATORY FINISH MODAL OVERLAY
+       ========================================================================== */
+    .finish-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.55s var(--ease-cinematic), visibility 0s linear 0.55s;
+    }
+
+    .finish-modal.open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.55s var(--ease-cinematic), visibility 0s linear 0s;
+    }
+
+    .finish-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      padding: clamp(28px, 5vw, 48px);
+      border-radius: 32px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.88), rgba(9, 14, 30, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 35px 90px rgba(0, 0, 0, 0.7),
+        0 0 60px rgba(56, 189, 248, 0.2);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.6s var(--ease-spring);
+    }
+
+    .finish-modal.open .finish-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .finish-emblem {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(245, 158, 11, 0.25));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 32px;
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.25);
+    }
+
+    .finish-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff, #bae6fd, #fcd34d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .finish-body {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .finish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .chapter-card,
+      .chapter-card.reverse {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        max-height: 77vh;
+        gap: 18px;
+        padding: 22px;
+      }
+
+      .chapter-card.reverse .chapter-media {
+        order: 0;
+      }
+
+      .chapter-media {
+        min-height: 180px;
+        max-height: 33vh;
+      }
+
+      .chapter-desc {
+        margin-bottom: 14px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-badge span.brand-sub {
+        display: none;
+      }
+
+      .progress-track {
+        display: none;
+      }
+
+      .chapter-dots {
+        gap: 6px;
+        padding: 8px 12px;
+      }
+
+      .dot-btn {
+        width: 6px;
+        height: 6px;
+      }
+
+      .dot-btn.active {
+        width: 18px;
+      }
+
+      .nav-btn {
+        min-width: 102px;
+        padding: 11px 16px;
+        font-size: 12px;
+      }
+
+      .hero-layout,
+      .chapter-card {
+        border-radius: 24px;
+      }
+
+      .chapter-meta-row {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Animated Background Stage -->
+  <div class="ambient-stage" id="ambientStage">
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+    <div class="orb orb-3" id="orb3"></div>
+    <div class="light-rays"></div>
+    <div class="vignette-overlay"></div>
+  </div>
+
+  <!-- 60fps Interactive Particle & Light-Ray Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Main Presentation Shell -->
+  <div class="app-shell" id="appShell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <span>8-DEKABR <span class="brand-sub">• CONSTITUTION DAY</span></span>
+      </div>
+
+      <nav class="progress-track" id="progressTrack" aria-label="Chapter progress"></nav>
+
+      <div class="page-counter" aria-live="polite">
+        <span id="currentSlideNum">01</span>
+        <span class="total">/ 10</span>
+      </div>
+    </header>
+
+    <!-- 10-Chapter Viewport Stage -->
+    <main class="stage-container" id="stageContainer"></main>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="bottom-bar">
+      <button type="button" class="nav-btn nav-btn-back" id="prevBtn" aria-label="Previous chapter">
+        <span>← BACK</span>
+      </button>
+
+      <div class="chapter-dots" id="chapterDots" role="tablist" aria-label="Slide selector"></div>
+
+      <button type="button" class="nav-btn nav-btn-next" id="nextBtn" aria-label="Next chapter">
+        <span id="nextBtnLabel">NEXT →</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Celebratory Completion Modal -->
+  <div class="finish-modal" id="finishModal" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="finish-card">
+      <div class="finish-emblem">✦</div>
+      <div class="eyebrow-pill" style="margin-bottom: 12px;">
+        <span>8-DEKABR • OʻZBEKISTON KONSTITUTSIYASI</span>
+      </div>
+      <h2 class="finish-title" id="finishTitle">HAPPY CONSTITUTION DAY</h2>
+      <p class="finish-body">
+        You have experienced all 10 chapters celebrating the supreme law, enduring heritage, and bright future of the Republic of Uzbekistan. May peace, justice, and prosperity shine upon every home.
+      </p>
+      <div class="finish-actions">
+        <button type="button" class="nav-btn nav-btn-back" id="closeModalBtn">
+          <span>← REVIEW</span>
+        </button>
+        <button type="button" class="nav-btn nav-btn-next finish-mode" id="restartBtn">
+          <span>RESTART JOURNEY ↺</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ==========================================================================
+     * 8-DEKABR — 10-CHAPTER PRESENTATION DATA (REAL UZBEKISTAN LANDMARKS)
+     * ==========================================================================
+     */
+    const CHAPTERS = [
+      {
+        id: 1,
+        isHero: true,
+        eyebrowEn: "08.12.1992 • BOSH QOMUSIMIZ",
+        eyebrowUz: "OʻZBEKISTON RESPUBLIKASI",
+        title: "8-DEKABR",
+        subtitle: "O‘zbekiston Respublikasi Konstitutsiyasi Kuni — Bosh Qomusimiz",
+        description:
+          "1992-yil 8-dekabrda qabul qilingan O‘zbekiston Respublikasi Konstitutsiyasi — mustaqil davlatchiligimiz poydevori, inson qadri, erkinlik va qonun ustuvorligining oliy kafolatidir.",
+        tags: ["8-Dekabr 1992", "Inson Qadri", "Bosh Qomus"],
+        image: "https://images.unsplash.com/photo-1495640452828-3df6795cf69b?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "O‘zbekiston Respublikasi Konstitutsiyasi • Bosh Qomus",
+        palette: {
+          bg: "#04091a",
+          orb1: "#0284c7",
+          orb2: "#d97706",
+          orb3: "#1d4ed8",
+          particle: "rgba(125, 211, 252, 0.85)",
+          gold: "rgba(251, 191, 36, 0.85)"
+        }
+      },
+      {
+        id: 2,
+        eyebrowEn: "BOB 02 • SAMARQAND, OʻZBEKISTON",
+        eyebrowUz: "JAHON ME’MORCHILIGI DURDONASI",
+        title: "REGISTON MAYDONI",
+        subtitle: "Samarqandning Yuragi va Jahon Me’morchiligi Durdonasi",
+        description:
+          "Ulug‘bek, Sherdor va Tillakori madrasalari uyg‘unligida qad rostlagan Registon maydoni — O‘zbekistonning ilm-fan, ma’rifat va buyuk tarixiy davlatchilik ramzidir.",
+        tags: ["Samarqand", "Ulug‘bek • Sherdor • Tillakori", "UNESCO Merosi"],
+        image: "https://images.unsplash.com/photo-1792201672787-ab82d47a1ffe?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Registon Maydoni • Samarqand, O‘zbekiston",
+        palette: {
+          bg: "#04101d",
+          orb1: "#0ea5e9",
+          orb2: "#f59e0b",
+          orb3: "#1d4ed8",
+          particle: "rgba(56, 189, 248, 0.9)",
+          gold: "rgba(251, 191, 36, 0.9)"
+        }
+      },
+      {
+        id: 3,
+        eyebrowEn: "BOB 03 • SAMARQAND, OʻZBEKISTON",
+        eyebrowUz: "MOVIY GUMBAZLAR AFSONASI",
+        title: "SHOHI ZINDA",
+        subtitle: "Moviy Gumbazlar va Naqshinkor Koshinlar Afsonasi — Samarqand",
+        description:
+          "Moviy va feruza rangli sirlangan koshinlar bilan bezatilgan Shohi Zinda ansambli — ajdodlarimizning yuksak badiiy tafakkuri va abadiy madaniy merosining yorqin timsolidir.",
+        tags: ["Samarqand", "Feruza Koshinlar", "Tarixiy Ansambl"],
+        image: "https://images.unsplash.com/photo-1792921047018-3db696c0d1ab?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Shohi Zinda Majmuasi • Samarqand, O‘zbekiston",
+        palette: {
+          bg: "#04111e",
+          orb1: "#06b6d4",
+          orb2: "#2563eb",
+          orb3: "#f59e0b",
+          particle: "rgba(34, 211, 238, 0.88)",
+          gold: "rgba(253, 224, 71, 0.85)"
+        }
+      },
+      {
+        id: 4,
+        eyebrowEn: "BOB 04 • SAMARQAND, OʻZBEKISTON",
+        eyebrowUz: "BUYUK IPAK YOʻLI MARKAZI",
+        title: "BUYUK IPAK YO‘LI",
+        subtitle: "Qadimiy Samarqand Peshtoqlari va Abadiy Meros",
+        description:
+          "Sharq va G‘arb sivilizatsiyalarini bog‘lagan Buyuk Ipak yo‘li chorrahasida joylashgan Samarqand — adolat, hamkorlik va bag‘rikenglik an’analarini asrlar osha saqlab kelmoqda.",
+        tags: ["Buyuk Ipak Yo‘li", "Samarqand Peshtoqlari", "Sivilizatsiyalar Chorrahasi"],
+        image: "https://images.unsplash.com/photo-1676369174374-b96541a2a39c?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Qadimiy Samarqand Me’morchiligi • O‘zbekiston",
+        palette: {
+          bg: "#090d1c",
+          orb1: "#d97706",
+          orb2: "#0284c7",
+          orb3: "#0d9488",
+          particle: "rgba(253, 186, 116, 0.88)",
+          gold: "rgba(56, 189, 248, 0.85)"
+        }
+      },
+      {
+        id: 5,
+        eyebrowEn: "BOB 05 • BUXORO, OʻZBEKISTON",
+        eyebrowUz: "BUXOROI SHARIF RAMZI",
+        title: "MINORAI KALON",
+        subtitle: "Buxoroi Sharifning Osmon o‘par Ramzi",
+        description:
+          "XII asrda bunyod etilgan va asrlar bo‘ronlaridan omon qolgan Minorai Kalon — Buxoroning qudrati, barqarorligi va mustahkam poydevorining yuksak timsolidir.",
+        tags: ["Buxoro", "XII Asr Obidasi", "Barqarorlik Ramzi"],
+        image: "https://images.unsplash.com/photo-1794856204176-ca8483743690?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Minorai Kalon • Buxoro, O‘zbekiston",
+        palette: {
+          bg: "#0b0e1c",
+          orb1: "#b45309",
+          orb2: "#0369a1",
+          orb3: "#eab308",
+          particle: "rgba(251, 191, 36, 0.88)",
+          gold: "rgba(125, 211, 252, 0.85)"
+        }
+      },
+      {
+        id: 6,
+        eyebrowEn: "BOB 06 • BUXORO, OʻZBEKISTON",
+        eyebrowUz: "TARIXIY MAYDON VA GUMBAZLAR",
+        title: "POI KALON MAJMUASI",
+        subtitle: "Buxoroning Tarixiy Maydoni va Moviy Gumbazlari",
+        description:
+          "Masjidi Kalon, Mir Arab madrasasi va Minorai Kalonni birlashtirgan Poi Kalon majmuasi — ilm, ma’naviyat va bunyodkorlik uyg‘unligining jonli guvohidir.",
+        tags: ["Buxoro", "Mir Arab Madrasasi", "Ma’naviyat O‘chog‘i"],
+        image: "https://images.unsplash.com/photo-1794856204320-9e58f3420a60?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Poi Kalon Majmuasi • Buxoro, O‘zbekiston",
+        palette: {
+          bg: "#061020",
+          orb1: "#0284c7",
+          orb2: "#d97706",
+          orb3: "#2563eb",
+          particle: "rgba(125, 211, 252, 0.88)",
+          gold: "rgba(245, 158, 11, 0.85)"
+        }
+      },
+      {
+        id: 7,
+        eyebrowEn: "BOB 07 • BUXORO, OʻZBEKISTON",
+        eyebrowUz: "SHARQONA NAQQOSHLIK SAN’ATI",
+        title: "ABDULAZIZXON MADRASASI",
+        subtitle: "Sharqona Naqqoshlik va Me’moriy San’at Cho‘qqisi — Buxoro",
+        description:
+          "Noyob zarhal naqshlar va nafis bezaklari bilan mashhur Abdulazizxon madrasasi — Konstitutsiyamizda mustahkamlangan madaniy merosni asrab-avaylash burchimizni eslatadi.",
+        tags: ["Buxoro", "Noyob Naqqoshlik", "Madaniy Meros Himoyasi"],
+        image: "https://images.unsplash.com/photo-1791119429215-e4f8b4f2ccde?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Abdulazizxon Madrasasi • Buxoro, O‘zbekiston",
+        palette: {
+          bg: "#080c1d",
+          orb1: "#3b82f6",
+          orb2: "#eab308",
+          orb3: "#06b6d4",
+          particle: "rgba(147, 197, 253, 0.88)",
+          gold: "rgba(253, 224, 71, 0.88)"
+        }
+      },
+      {
+        id: 8,
+        eyebrowEn: "BOB 08 • XIVA, XORAZM",
+        eyebrowUz: "OCHIQ OSMON OSTIDAGI MUZEY",
+        title: "ICHAN QAL’A",
+        subtitle: "Ochiq Osmon Ostidagi Muzey Shahar — Xiva",
+        description:
+          "Qadimiy qal’a devorlari bilan o‘ralgan Ichan Qal’a — Xorazm vohasining betakror me’moriy durdonasi, xalqimizning boy tarixi va o‘zligining yorqin ko‘zgusidir.",
+        tags: ["Xiva • Xorazm", "UNESCO Jahon Merosi", "Qadimiy Qal’a"],
+        image: "https://images.unsplash.com/photo-1794856204316-20d3772964b7?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Ichan Qal’a • Xiva, O‘zbekiston",
+        palette: {
+          bg: "#0a0e1b",
+          orb1: "#0d9488",
+          orb2: "#d97706",
+          orb3: "#1d4ed8",
+          particle: "rgba(94, 234, 212, 0.85)",
+          gold: "rgba(251, 191, 36, 0.88)"
+        }
+      },
+      {
+        id: 9,
+        eyebrowEn: "BOB 09 • XIVA, XORAZM",
+        eyebrowUz: "XIVA QUYOSHI OSTIDAGI MINORA",
+        title: "ISLOM XO‘JA MINORASI",
+        subtitle: "Xiva Quyoshi Ostidagi Baland Minora va Tarix Nafasi",
+        description:
+          "Xivaning eng baland minorasi bo‘lgan Islom Xo‘ja obidasi — yangilanish, ma’rifat va taraqqiyot sari intilish g‘oyalarini o‘zida mujassam etgan.",
+        tags: ["Xiva • Xorazm", "Ma’rifat va Taraqqiyot", "Tarixiy Obida"],
+        image: "https://images.unsplash.com/photo-1791137611884-bc002bb7fc59?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Islom Xo‘ja Minorasi • Xiva, O‘zbekiston",
+        palette: {
+          bg: "#070f1d",
+          orb1: "#0284c7",
+          orb2: "#10b981",
+          orb3: "#f59e0b",
+          particle: "rgba(56, 189, 248, 0.88)",
+          gold: "rgba(110, 231, 183, 0.85)"
+        }
+      },
+      {
+        id: 10,
+        eyebrowEn: "BOB 10 • TOSHKENT POYTAXTIMIZ",
+        eyebrowUz: "TINCHLIK VA TARAQQIYOT RAMZI",
+        title: "TOSHKENT — YANGI O‘ZBEKISTON",
+        subtitle: "Hazrati Imom va Minor Majmuasi — Tinchlik va Taraqqiyot Poytaxti",
+        description:
+          "Yangilangan Konstitutsiyamiz asosida ravnaq topayotgan Toshkent va Yangi O‘zbekiston — tinchlik, totuvlik, qonun ustuvorligi va yorug‘ kelajak sari dadil odimlamoqda.",
+        tags: ["8-DEKABR", "Toshkent", "Yangi O‘zbekiston"],
+        image: "https://images.unsplash.com/photo-1792920613738-8b257074292f?fm=jpg&q=80&w=1600&auto=format&fit=crop",
+        caption: "Toshkent • O‘zbekiston Respublikasi Poytaxti",
+        palette: {
+          bg: "#060b1c",
+          orb1: "#f59e0b",
+          orb2: "#0ea5e9",
+          orb3: "#10b981",
+          particle: "rgba(253, 224, 71, 0.92)",
+          gold: "rgba(56, 189, 248, 0.92)"
+        }
+      }
+    ];
+
+    /**
+     * ==========================================================================
+     * STATE & DOM REFERENCES
+     * ==========================================================================
+     */
+    let currentIndex = 0;
+    let isTransitioning = false;
+    const preloadedSet = new Set();
+
+    const stageContainer = document.getElementById("stageContainer");
+    const progressTrack = document.getElementById("progressTrack");
+    const chapterDots = document.getElementById("chapterDots");
+    const currentSlideNum = document.getElementById("currentSlideNum");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const nextBtnLabel = document.getElementById("nextBtnLabel");
+    const finishModal = document.getElementById("finishModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const ambientStage = document.getElementById("ambientStage");
+    const orb1 = document.getElementById("orb1");
+    const orb2 = document.getElementById("orb2");
+    const orb3 = document.getElementById("orb3");
+
+    /**
+     * ==========================================================================
+     * ADJACENT IMAGE PRELOADER FOR ZERO-LAG PAGE TRANSITIONS
+     * ==========================================================================
+     */
+    function preloadAdjacentImages(index) {
+      [index - 1, index, index + 1, index + 2].forEach((i) => {
+        if (i >= 0 && i < CHAPTERS.length && !preloadedSet.has(i)) {
+          preloadedSet.add(i);
+          const img = new Image();
+          img.src = CHAPTERS[i].image;
+        }
+      });
+    }
+
+    /**
+     * ==========================================================================
+     * GRACEFUL IMAGE FALLBACK HANDLER (NO BROKEN ICONS EVER)
+     * ==========================================================================
+     */
+    window.handleImageFallback = function (imgEl, titleText) {
+      const svgFallback = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="50%" stop-color="#0369a1"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="800" fill="url(#g)"/>
+          <circle cx="600" cy="400" r="220" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+          <circle cx="600" cy="400" r="160" fill="none" stroke="rgba(253,224,71,0.35)" stroke-width="2"/>
+          <text x="600" y="410" font-family="sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="6">${titleText}</text>
+        </svg>`;
+      imgEl.onerror = null;
+      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svgFallback);
+    };
+
+    /**
+     * ==========================================================================
+     * BUILD SLIDES & NAVIGATION INDICATORS
+     * ==========================================================================
+     */
+    function buildPresentation() {
+      CHAPTERS.forEach((chapter, idx) => {
+        // 1. Top progress bar segment
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "progress-segment" + (idx === 0 ? " active" : "");
+        seg.setAttribute("aria-label", `Jump to chapter ${idx + 1}: ${chapter.title}`);
+        seg.addEventListener("click", () => goToSlide(idx));
+        progressTrack.appendChild(seg);
+
+        // 2. Bottom dot button
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot-btn" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Chapter ${idx + 1}`);
+        dot.addEventListener("click", () => goToSlide(idx));
+        chapterDots.appendChild(dot);
+
+        // 3. Slide section element
+        const slide = document.createElement("section");
+        slide.className = "slide" + (idx === 0 ? " active" : "");
+        slide.setAttribute("aria-hidden", idx === 0 ? "false" : "true");
+        slide.dataset.index = idx;
+
+        if (chapter.isHero) {
+          slide.innerHTML = `
+            <div class="hero-layout">
+              <div class="hero-bg-media">
+                <img src="${chapter.image}" alt="${chapter.caption}" loading="eager" onerror="handleImageFallback(this, '${chapter.title}')" />
+              </div>
+              <div class="hero-content">
+                <div class="hero-glow-ring"></div>
+                <div class="eyebrow-pill stagger-1">
+                  <span>${chapter.eyebrowEn}</span>
+                  <span>•</span>
+                  <span class="uz-sub">${chapter.eyebrowUz}</span>
+                </div>
+                <h1 class="hero-title stagger-2">${chapter.title}</h1>
+                <div class="constitution-book-stage stagger-3" title="O‘zbekiston Respublikasi Konstitutsiyasi — Keyingi sahifaga o‘tish uchun bosing" onclick="handleNext()">
+                  <div class="constitution-book">
+                    <div class="book-spine"></div>
+                    <div class="book-leaf left">
+                      <div class="book-crest">✦ OʻZBEKISTON</div>
+                      <div class="book-heading">KONSTITUTSIYA<br/>BOSH QOMUS</div>
+                      <div class="book-stamp">08 • 12 • 1992</div>
+                    </div>
+                    <div class="book-leaf right">
+                      <div class="book-crest">I-MODDA • HUQUQ</div>
+                      <div class="book-verse">“Inson, uning hayoti, erkinligi, sha’ni va qadr-qimmati oliy qadriyatdir.”</div>
+                      <div class="book-stamp">XALQ HOKIMIYATI</div>
+                    </div>
+                  </div>
+                </div>
+                <p class="chapter-subtitle stagger-3" style="max-width: 680px;">${chapter.subtitle}</p>
+                <p class="chapter-desc stagger-4" style="text-align: center; margin-left: auto; margin-right: auto;">
+                  ${chapter.description}
+                </p>
+                <div class="chapter-meta-row stagger-4" style="justify-content: center;">
+                  ${chapter.tags.map(tag => `<span class="meta-chip">${tag}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const isReversed = idx % 2 === 0;
+          slide.innerHTML = `
+            <div class="chapter-card ${isReversed ? "reverse" : ""}">
+              <div class="chapter-text">
+                <div class="eyebrow-pill stagger-1">
+                  <span>${chapter.eyebrowEn}</span>
+                  <span>•</span>
+                  <span class="uz-sub">${chapter.eyebrowUz}</span>
+                </div>
+                <h2 class="chapter-title stagger-2">${chapter.title}</h2>
+                <p class="chapter-subtitle stagger-3">${chapter.subtitle}</p>
+                <p class="chapter-desc stagger-4">${chapter.description}</p>
+                <div class="chapter-meta-row stagger-4">
+                  ${chapter.tags.map(tag => `<span class="meta-chip">${tag}</span>`).join("")}
+                </div>
+              </div>
+              <div class="chapter-media stagger-media">
+                <img src="${chapter.image}" alt="${chapter.caption}" loading="${idx <= 2 ? "eager" : "lazy"}" onerror="handleImageFallback(this, '${chapter.title}')" />
+                <div class="media-caption">
+                  <span>${chapter.caption}</span>
+                  <span>${String(chapter.id).padStart(2, "0")} / 10</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        stageContainer.appendChild(slide);
+      });
+
+      // Sync initial hash route (#01 .. #10) if present
+      const initialHashIndex = parseHashIndex();
+      if (initialHashIndex > 0) {
+        const slides = stageContainer.querySelectorAll(".slide");
+        slides[0].classList.remove("active");
+        slides[0].setAttribute("aria-hidden", "true");
+        slides[initialHashIndex].classList.add("active");
+        slides[initialHashIndex].setAttribute("aria-hidden", "false");
+        currentIndex = initialHashIndex;
+      }
+
+      syncUrlHash(currentIndex);
+      preloadAdjacentImages(currentIndex);
+      applyAtmosphere(currentIndex);
+      updateControls();
+    }
+
+    /**
+     * ==========================================================================
+     * IN-PAGE HASH ROUTING (#01 .. #10 — NEVER LEAVES index.html)
+     * ==========================================================================
+     */
+    function parseHashIndex() {
+      const match = window.location.hash.match(/^#(?:page-)?(\d{1,2})$/i);
+      if (!match) return 0;
+      const num = parseInt(match[1], 10);
+      if (num >= 1 && num <= CHAPTERS.length) {
+        return num - 1;
+      }
+      return 0;
+    }
+
+    function syncUrlHash(index) {
+      const targetHash = "#" + String(index + 1).padStart(2, "0");
+      if (window.location.hash !== targetHash) {
+        try {
+          history.replaceState(null, "", targetHash);
+        } catch (err) {
+          // Ignore history restriction in sandboxed frames
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      const targetIdx = parseHashIndex();
+      if (targetIdx !== currentIndex) {
+        goToSlide(targetIdx);
+      }
+    });
+
+    /**
+     * ==========================================================================
+     * SLIDE NAVIGATION & ATMOSPHERE TRANSITIONS
+     * ==========================================================================
+     */
+    function goToSlide(targetIndex) {
+      if (
+        isTransitioning ||
+        targetIndex === currentIndex ||
+        targetIndex < 0 ||
+        targetIndex >= CHAPTERS.length
+      ) {
+        return;
+      }
+
+      isTransitioning = true;
+      const slides = stageContainer.querySelectorAll(".slide");
+      const prevSlide = slides[currentIndex];
+      const nextSlide = slides[targetIndex];
+      const goingForward = targetIndex > currentIndex;
+
+      // Clear any previous directional exit classes
+      slides.forEach((s) => s.classList.remove("exit-prev", "exit-next"));
+
+      prevSlide.classList.remove("active");
+      prevSlide.classList.add(goingForward ? "exit-prev" : "exit-next");
+      prevSlide.setAttribute("aria-hidden", "true");
+
+      nextSlide.classList.add("active");
+      nextSlide.setAttribute("aria-hidden", "false");
+
+      currentIndex = targetIndex;
+      syncUrlHash(currentIndex);
+      preloadAdjacentImages(currentIndex);
+      applyAtmosphere(currentIndex);
+      updateControls();
+
+      setTimeout(() => {
+        prevSlide.classList.remove("exit-prev", "exit-next");
+        isTransitioning = false;
+      }, 720);
+    }
+
+    function applyAtmosphere(index) {
+      const p = CHAPTERS[index].palette;
+      ambientStage.style.backgroundColor = p.bg;
+      orb1.style.setProperty("--orb-color-1", p.orb1);
+      orb2.style.setProperty("--orb-color-2", p.orb2);
+      orb3.style.setProperty("--orb-color-3", p.orb3);
+      particleEngine.setColors(p.particle, p.gold);
+    }
+
+    function updateControls() {
+      // Tabular counter 01 .. 10
+      currentSlideNum.textContent = String(currentIndex + 1).padStart(2, "0");
+
+      // Progress segments
+      const segments = progressTrack.querySelectorAll(".progress-segment");
+      segments.forEach((seg, idx) => {
+        seg.classList.toggle("completed", idx < currentIndex);
+        seg.classList.toggle("active", idx === currentIndex);
+      });
+
+      // Bottom dots
+      const dots = chapterDots.querySelectorAll(".dot-btn");
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentIndex);
+      });
+
+      // Back button visibility
+      prevBtn.disabled = currentIndex === 0;
+
+      // Next / Finish button state
+      if (currentIndex === CHAPTERS.length - 1) {
+        nextBtn.classList.add("finish-mode");
+        nextBtnLabel.textContent = "FINISH ✦";
+      } else {
+        nextBtn.classList.remove("finish-mode");
+        nextBtnLabel.textContent = "NEXT →";
+      }
+    }
+
+    function handleNext() {
+      if (currentIndex < CHAPTERS.length - 1) {
+        goToSlide(currentIndex + 1);
+      } else {
+        finishModal.classList.add("open");
+        particleEngine.burst();
+      }
+    }
+
+    function handlePrev() {
+      if (finishModal.classList.contains("open")) {
+        finishModal.classList.remove("open");
+        return;
+      }
+      if (currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      }
+    }
+
+    // Button listeners
+    nextBtn.addEventListener("click", handleNext);
+    prevBtn.addEventListener("click", handlePrev);
+
+    closeModalBtn.addEventListener("click", () => {
+      finishModal.classList.remove("open");
+    });
+
+    restartBtn.addEventListener("click", () => {
+      finishModal.classList.remove("open");
+      goToSlide(0);
+    });
+
+    // Keyboard navigation (Arrows, Space, Escape)
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && finishModal.classList.contains("open")) {
+        finishModal.classList.remove("open");
+        return;
+      }
+      if (finishModal.classList.contains("open")) return;
+
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        handleNext();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handlePrev();
+      }
+    });
+
+    // Touch swipe navigation for mobile/tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchend",
+      (e) => {
+        if (finishModal.classList.contains("open")) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) {
+            handleNext();
+          } else {
+            handlePrev();
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    /**
+     * ==========================================================================
+     * 60FPS CINEMATIC PARTICLE & PARALLAX CANVAS ENGINE
+     * ==========================================================================
+     */
+    const particleEngine = (() => {
+      const canvas = document.getElementById("particleCanvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let particles = [];
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      let primaryColor = "rgba(125, 211, 252, 0.85)";
+      let secondaryColor = "rgba(251, 191, 36, 0.85)";
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        const count = width < 640 ? 38 : 72;
+        particles = Array.from({ length: count }, (_, i) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -(Math.random() * 0.35 + 0.08),
+          depth: Math.random() * 0.85 + 0.25,
+          phase: Math.random() * Math.PI * 2,
+          isGold: i % 3 === 0
+        }));
+      }
+
+      function setColors(pColor, gColor) {
+        primaryColor = pColor;
+        secondaryColor = gColor;
+      }
+
+      function burst() {
+        particles.forEach((p) => {
+          p.vy = -(Math.random() * 2.4 + 0.8);
+          p.vx = (Math.random() - 0.5) * 2.2;
+        });
+        setTimeout(() => {
+          particles.forEach((p) => {
+            p.vx = (Math.random() - 0.5) * 0.28;
+            p.vy = -(Math.random() * 0.35 + 0.08);
+          });
+        }, 1200);
+      }
+
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          targetMouseX = (e.clientX / width - 0.5) * 32;
+          targetMouseY = (e.clientY / height - 0.5) * 32;
+        },
+        { passive: true }
+      );
+
+      function render(time) {
+        ctx.clearRect(0, 0, width, height);
+
+        mouseX += (targetMouseX - mouseX) * 0.05;
+        mouseY += (targetMouseY - mouseY) * 0.05;
+
+        // Subtle parallax shift on background orbs
+        orb1.style.marginLeft = `${mouseX * 0.55}px`;
+        orb1.style.marginTop = `${mouseY * 0.55}px`;
+        orb2.style.marginRight = `${-mouseX * 0.45}px`;
+        orb2.style.marginBottom = `${-mouseY * 0.45}px`;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          const twinkle = 0.45 + 0.55 * Math.sin(time * 0.002 + p.phase);
+          const drawX = p.x + mouseX * p.depth;
+          const drawY = p.y + mouseY * p.depth;
+
+          ctx.save();
+          ctx.globalAlpha = twinkle * 0.78;
+          ctx.beginPath();
+          ctx.arc(drawX, drawY, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.isGold ? secondaryColor : primaryColor;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = p.isGold ? secondaryColor : primaryColor;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener("resize", () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      requestAnimationFrame(render);
+
+      return { setColors, burst };
+    })();
+
+    // Initialize the 10-chapter presentation
+    buildPresentation();
+  </script>
+</body>
+</html>
