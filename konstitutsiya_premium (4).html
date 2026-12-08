@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06101f">
+<title>8-DEKABR · O‘zbekiston Konstitutsiyasi kuni</title>
+<meta name="description" content="1992-yil 8-dekabrda qabul qilingan O‘zbekiston Konstitutsiyasi haqida o‘n bob.">
+<meta name="application-name" content="O‘zbekiston Konstitutsiyasi">
+<meta name="apple-mobile-web-app-title" content="Konstitutsiya">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23f6df9a'/%3E%3Cstop offset='1' stop-color='%23a97827'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306101f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M15 22q8-5 17 1 9-6 17-1v22q-8-5-17 1-9-6-17-1z' fill='none' stroke='url(%23g)' stroke-width='2.6' stroke-linejoin='round'/%3E%3Cpath d='M32 23v22' stroke='url(%23g)' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306101f'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d9b45a' stroke-width='2'/%3E%3Cpath d='M15 22q8-5 17 1 9-6 17-1v22q-8-5-17 1-9-6-17-1zM32 23v22' fill='none' stroke='%23d9b45a' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS
+   --hue is registered so the whole palette glides between pages
+   ============================================================ */
+@property --hue { syntax: '<number>'; inherits: true; initial-value: 215; }
+@property --sx  { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --sy  { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:root {
+  --hue: 215;
+  --sx: 0;
+  --sy: 0;
+  --px: 0;           /* parallax x  (-1..1) */
+  --py: 0;           /* parallax y  (-1..1) */
+  --ivory: #f7f3ea;
+  --ivory-dim: rgba(247, 243, 234, .72);
+  --gold: hsl(42 82% 72%);
+  --glass: rgba(255, 255, 255, .08);
+  --glass-line: rgba(255, 255, 255, .18);
+  --ease: cubic-bezier(.77, 0, .18, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  transition: --hue 1.8s ease, --sx 2.4s ease, --sy 2.4s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #21180f; }
+body {
+  font-family: var(--sans);
+  color: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+  touch-action: pan-y;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ============================================================
+   BACKGROUND
+   ============================================================ */
+.bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; isolation: isolate; }
+
+/* Cinematic photographic backdrop behind every chapter */
+.bg-photo { position: absolute; inset: -4%; z-index: 0; overflow: hidden; pointer-events: none; }
+.bg-photo-layer {
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  opacity: 0; transform: scale(1.10); filter: saturate(.78) contrast(1.05);
+  animation: photoCrossfade 30s infinite ease-in-out, photoDrift 30s infinite alternate ease-in-out;
+}
+.bg-photo-layer:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2200&q=85'); animation-delay: 0s, 0s; }
+.bg-photo-layer:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=2200&q=85'); animation-delay: -10s, -10s; }
+.bg-photo-layer:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=2200&q=85'); animation-delay: -20s, -20s; }
+.bg-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(31,22,14,.78), rgba(52,37,23,.56) 48%, rgba(24,17,12,.80)), radial-gradient(ellipse at 50% 42%, rgba(180,139,76,.10), rgba(16,12,9,.58)); }
+@keyframes photoCrossfade { 0%, 8% { opacity: 0; } 15%, 38% { opacity: .58; } 46%, 100% { opacity: 0; } }
+@keyframes photoDrift { from { transform: scale(1.08) translate3d(-1.2%, 0, 0); } to { transform: scale(1.18) translate3d(1.2%, -1%, 0); } }
+.bg-base {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(125deg,
+      hsl(var(--hue) 62% 9% / .66),
+      hsl(calc(var(--hue) + 28) 58% 17% / .52) 38%,
+      hsl(calc(var(--hue) - 24) 60% 11% / .62) 68%,
+      hsl(calc(var(--hue) + 12) 55% 7% / .74));
+  background-size: 260% 260%;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+@keyframes drift { to { background-position: 100% 60%; } }
+
+.blob-wrap {
+  position: absolute; width: 70vmax; height: 70vmax;
+  translate: calc(var(--sx) * 1vw) calc(var(--sy) * 1vh);
+  will-change: translate;
+}
+.blob-wrap::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  filter: blur(70px); opacity: .55;
+  animation: float 24s ease-in-out infinite alternate;
+  transform: translate3d(calc(var(--px) * var(--k, 30) * 1px), calc(var(--py) * var(--k, 30) * 1px), 0);
+}
+.blob-a { left: -22vmax; top: -26vmax; --k: 26; }
+.blob-b { right: -26vmax; bottom: -30vmax; --k: -40; }
+.blob-c { left: 22vw; top: 18vh; width: 44vmax; height: 44vmax; --k: 55; }
+.blob-a::before { background: radial-gradient(circle, hsl(calc(var(--hue) + 18) 85% 52% / .85), transparent 64%); }
+.blob-b::before { background: radial-gradient(circle, hsl(calc(var(--hue) - 40) 80% 48% / .8), transparent 62%); animation-duration: 31s; }
+.blob-c::before { background: radial-gradient(circle, hsl(42 90% 62% / .28), transparent 60%); animation-duration: 19s; }
+@keyframes float {
+  0%   { scale: 1;    rotate: 0deg; }
+  50%  { scale: 1.18; rotate: 12deg; }
+  100% { scale: .94;  rotate: -8deg; }
+}
+
+.rays {
+  position: absolute; inset: -60%;
+  background: repeating-conic-gradient(from 0deg at 50% 38%,
+      transparent 0 7deg,
+      hsl(calc(var(--hue) + 30) 90% 78% / .11) 8deg 10deg,
+      transparent 11deg 19deg,
+      hsl(42 95% 80% / .07) 21deg 22deg,
+      transparent 23deg 31deg);
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 0, transparent 62%);
+          mask-image: radial-gradient(ellipse at 50% 38%, #000 0, transparent 62%);
+  animation: spin 110s linear infinite;
+}
+.rays.two { animation-duration: 160s; animation-direction: reverse; opacity: .6; filter: blur(26px); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.glow {
+  position: absolute; left: 50%; top: 42%; width: 60vmin; height: 60vmin;
+  translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, hsl(calc(var(--hue) + 20) 90% 70% / .30), transparent 66%);
+  filter: blur(30px);
+  animation: pulse 7s ease-in-out infinite;
+}
+@keyframes pulse { 50% { scale: 1.25; opacity: .55; } }
+
+#particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.grain {
+  position: absolute; inset: 0; opacity: .09; mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(2, 6, 14, .72) 100%);
+}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+.hud {
+  position: fixed; z-index: 10; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; gap: 18px;
+  padding: max(18px, env(safe-area-inset-top)) clamp(18px, 4vw, 48px) 0;
+}
+.counter {
+  display: inline-flex; align-items: baseline; gap: 2px;
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  font-variant-numeric: tabular-nums; font-size: .95rem; letter-spacing: .06em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+.counter b { font-weight: 600; display: inline-block; }
+.counter b.tick { animation: tick .7s var(--ease-out); }
+.counter i { font-style: normal; color: var(--ivory-dim); }
+@keyframes tick { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.progress { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.seg { position: relative; height: 22px; display: flex; align-items: center; }
+.seg::before, .seg span { content: ''; position: absolute; left: 0; right: 0; height: 3px; border-radius: 3px; }
+.seg::before { background: rgba(255, 255, 255, .16); }
+.seg span {
+  background: linear-gradient(90deg, var(--gold), #fff);
+  transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease);
+  box-shadow: 0 0 12px hsl(42 90% 70% / .6);
+}
+.seg.done span, .seg.active span { transform: scaleX(1); }
+.seg:not(.active):not(.done):hover::before { background: rgba(255, 255, 255, .34); }
+
+/* ============================================================
+   STAGE & SLIDES
+   ============================================================ */
+.stage { position: fixed; inset: 0; z-index: 5; }
+.slide {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(66px, 11vh, 100px) 24px clamp(100px, 15vh, 132px);
+  visibility: hidden; pointer-events: none;
+}
+.slide.active, .slide.leaving { visibility: visible; }
+.slide.active { pointer-events: auto; }
+
+.content {
+  --fs: min(clamp(3rem, min(14vw, 19vh), 9.5rem), calc(min(1100px, 90vw) / (var(--n, 8) * .66)));
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; max-width: 1100px; text-align: center;
+  transition: opacity .9s ease, transform 1.1s var(--ease-out);
+}
+.slide:not(.active):not(.leaving) .content { transition: none; opacity: 0; }
+.stage[data-dir="next"] .slide:not(.active):not(.leaving) .content { transform: translateX(5vw); }
+.stage[data-dir="prev"] .slide:not(.active):not(.leaving) .content { transform: translateX(-5vw); }
+.slide.leaving .content { opacity: 0; transition: opacity .55s ease, transform .8s var(--ease); }
+.stage[data-dir="next"] .slide.leaving .content { transform: translateX(-5vw); }
+.stage[data-dir="prev"] .slide.leaving .content { transform: translateX(5vw); }
+
+/* ---- the arch: a nod to the portals of Samarkand and Bukhara ---- */
+.arch {
+  --h: clamp(190px, 43vh, 440px);
+  position: relative; width: calc(var(--h) * .8); height: var(--h); flex: none;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0);
+}
+.arch::before {
+  content: ''; position: absolute; inset: -13px;
+  border: 1px solid hsl(42 80% 72% / .45);
+  border-radius: 999px 999px 38px 38px;
+  opacity: 0; scale: .9;
+  transition: opacity 1.4s ease .5s, scale 1.6s var(--ease-out) .4s;
+}
+.slide.active .arch::before { opacity: 1; scale: 1; }
+.slide.leaving .arch::before { opacity: 1; scale: 1; }
+
+.arch-in {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: 999px 999px 26px 26px;
+  background:
+    radial-gradient(circle at 50% 30%, hsl(calc(var(--hue) + 30) 70% 42% / .8), transparent 62%),
+    linear-gradient(160deg, hsl(var(--hue) 58% 26%), hsl(calc(var(--hue) + 40) 60% 10%));
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .12) inset;
+  clip-path: inset(100% 0 0 0 round 999px 999px 26px 26px);
+  transition: clip-path 1.4s var(--ease);
+}
+.slide.active .arch-in, .slide.leaving .arch-in { clip-path: inset(0 0 0 0 round 999px 999px 26px 26px); }
+.arch-in::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(3, 8, 18, .78), rgba(3, 8, 18, .1) 55%, transparent);
+}
+.arch-in img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.22);
+  transition: opacity 1.2s ease;
+}
+.arch-in img.loaded { opacity: 1; }
+.slide.active .arch-in img { animation: kenburns 22s ease-in-out infinite alternate; }
+@keyframes kenburns {
+  from { transform: scale(1.22) translate(1.5%, 1%); }
+  to   { transform: scale(1.06) translate(-1.5%, -1%); }
+}
+
+/* ---- typography ---- */
+.copy { margin-top: calc(var(--fs) * -.5); position: relative; z-index: 2; width: 100%; }
+.title {
+  font-family: var(--display); font-weight: 300;
+  font-size: var(--fs); line-height: 1.05; letter-spacing: -.035em;
+  padding: .06em .04em .1em; overflow: hidden; white-space: nowrap;
+  text-shadow: 0 8px 50px rgba(0, 0, 0, .55);
+  font-variation-settings: 'opsz' 144;
+}
+.ch {
+  display: inline-block; opacity: 0;
+  transform: translateY(108%) rotate(5deg); transform-origin: left bottom;
+  transition: transform 1.2s var(--ease-out), opacity .6s ease;
+  transition-delay: calc(.35s + var(--i) * 55ms);
+}
+.slide.active .ch, .slide.leaving .ch { opacity: 1; transform: none; }
+
+.sub {
+  margin-top: 6px; font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.05rem, 2.4vw, 1.5rem); color: var(--gold); letter-spacing: .01em;
+}
+.text {
+  margin: 12px auto 0; max-width: 52ch;
+  font-size: clamp(.92rem, 1.6vw, 1.08rem); line-height: 1.6; color: var(--ivory-dim);
+}
+.sub, .text {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 1s ease, transform 1.1s var(--ease-out);
+}
+.sub  { transition-delay: .95s; }
+.text { transition-delay: 1.1s; }
+.slide.active .sub, .slide.active .text, .slide.leaving .sub, .slide.leaving .text { opacity: 1; transform: none; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: fixed; z-index: 10; left: 0; right: 0;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: flex; justify-content: center; gap: 12px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 52px; padding: 0 28px; border-radius: 999px;
+  font-size: .86rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  transition: transform .35s var(--ease-out), background .3s, opacity .3s, box-shadow .35s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; transition: transform .35s var(--ease-out); }
+.btn-ghost {
+  background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, .16); }
+.btn-ghost:hover svg { transform: translateX(-4px); }
+.btn-solid {
+  background: var(--ivory); color: #0a1424; min-width: 168px;
+  box-shadow: 0 14px 40px -10px hsl(42 90% 70% / .55), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+}
+.btn-solid:hover { transform: translateY(-2px); box-shadow: 0 20px 50px -10px hsl(42 90% 70% / .75); }
+.btn-solid:hover svg { transform: translateX(4px); }
+.btn:active { transform: scale(.96); }
+.btn[disabled] { opacity: .3; pointer-events: none; }
+
+/* ============================================================
+   FINISH OVERLAY
+   ============================================================ */
+.finish {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px;
+  background: rgba(3, 8, 18, .55);
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility .8s;
+}
+.finish.show { opacity: 1; visibility: visible; }
+.finish-card {
+  max-width: 560px; text-align: center; padding: clamp(32px, 6vw, 56px);
+  border-radius: 36px; background: var(--glass); border: 1px solid var(--glass-line);
+  box-shadow: 0 50px 100px -30px rgba(0, 0, 0, .8);
+  transform: translateY(30px) scale(.97); transition: transform 1s var(--ease-out) .1s;
+}
+.finish.show .finish-card { transform: none; }
+.finish h2 { font-family: var(--display); font-weight: 300; font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -.03em; line-height: 1.08; }
+.finish p { margin: 16px 0 28px; color: var(--ivory-dim); line-height: 1.6; }
+.finish .uz { color: var(--gold); font-family: var(--display); font-size: 1.2rem; margin-bottom: 4px; }
+.finish small { display: block; margin-top: 22px; font-size: .75rem; color: rgba(247, 243, 234, .45); }
+
+
+/* ============================================================
+   PAGE BACKGROUND PHOTO (soft, blurred copy of each page's photo)
+   ============================================================ */
+.slide-bg { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1.8s ease; pointer-events: none; }
+.slide.active .slide-bg { opacity: 1; }
+.slide.leaving .slide-bg { opacity: 0; transition-duration: .9s; }
+.slide-bg img {
+  position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
+  filter: blur(26px) saturate(1.35) brightness(.5);
+  opacity: 0; transition: opacity 1.6s ease;
+  animation: bgdrift 30s ease-in-out infinite alternate;
+}
+.slide-bg img.loaded { opacity: .34; }
+/* Warm architectural reference: the user's arched heritage-building image */
+.slide-bg::before {
+  content: ''; position: absolute; inset: -3%;
+  background-image: url("data:image/webp;base64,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");
+  background-size: cover; background-position: center 42%;
+  opacity: .34; transform: scale(1.04);
+  filter: sepia(.28) saturate(.88) contrast(1.06);
+  animation: heritageDrift 34s ease-in-out infinite alternate;
+}
+.slide-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(30,22,15,.42), rgba(28,20,14,.68)),
+    radial-gradient(ellipse at 50% 38%, rgba(187,145,76,.10), rgba(17,13,10,.76) 86%);
+}
+@keyframes heritageDrift {
+  from { transform: scale(1.04) translate3d(-.5%, 0, 0); }
+  to { transform: scale(1.13) translate3d(.7%, -1%, 0); }
+}
+@keyframes bgdrift { from { transform: scale(1.05) translate(-1.5%, 0); } to { transform: scale(1.18) translate(1.5%, -1%); } }
+.content { position: relative; z-index: 1; }
+
+/* ============================================================
+   THE BLACK CONSTITUTION BOOK
+   ============================================================ */
+.book-scene { --bw: clamp(140px, 24vh, 210px); perspective: 1400px; display: grid; place-items: center; margin: 0 auto 26px; height: calc(var(--bw) * 1.4 + 30px); }
+.book {
+  position: relative; width: var(--bw); height: calc(var(--bw) * 1.4);
+  transform-style: preserve-3d; cursor: pointer;
+  transform: rotateX(10deg) rotateY(-24deg);
+  transition: transform 1.6s var(--ease-out);
+  animation: bookfloat 6s ease-in-out infinite;
+}
+.book.open { transform: translateX(calc(var(--bw) * .5)) rotateX(6deg) rotateY(-8deg); }
+@keyframes bookfloat { 50% { translate: 0 -8px; } }
+.book::after {                     /* soft floor shadow */
+  content: ''; position: absolute; left: 6%; right: -6%; bottom: -22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, .6), transparent 70%); filter: blur(6px); transform: translateZ(-30px);
+}
+.b-back, .b-pages, .b-cover, .b-front, .b-inside { position: absolute; inset: 0; }
+.b-back { border-radius: 4px 10px 10px 4px; background: #060606; transform: translateZ(-14px); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8); }
+.b-pages {
+  inset: 2% 1% 2% 0; transform: translateZ(-6px); border-radius: 2px 6px 6px 2px;
+  background: linear-gradient(90deg, #d9d0bd, #f4eedf 8%, #f8f3e6);
+  box-shadow: 1px 0 0 #cfc5ae, 2px 0 0 #f4eedf, 3px 0 0 #cfc5ae, 4px 0 0 #f4eedf;
+  display: flex; align-items: center; justify-content: center; padding: 12% 11%;
+  color: #2a2418; text-align: center; font-family: var(--display);
+}
+.b-pages b { display: block; font-weight: 500; font-size: calc(var(--bw) * .092); line-height: 1.25; letter-spacing: .01em; }
+.b-pages span { display: block; margin-top: 10px; font-size: calc(var(--bw) * .062); line-height: 1.45; color: #5a4e38; font-family: var(--sans); }
+.b-pages i { display: block; width: 36%; height: 1px; margin: 12px auto 0; background: #b08d3c; }
+
+.b-cover { transform-origin: left center; transform-style: preserve-3d; transition: transform 2s var(--ease); }
+.book.open .b-cover { transform: rotateY(-168deg); }
+.b-front, .b-inside { backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 4px 10px 10px 4px; }
+.b-front {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: calc(var(--bw) * .05);
+  background:
+    radial-gradient(120% 80% at 30% 10%, rgba(255, 255, 255, .13), transparent 55%),
+    repeating-linear-gradient(35deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, #1c1c1e, #050505 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 8px 0 14px -6px rgba(255, 255, 255, .12), inset -6px 0 14px -6px rgba(0, 0, 0, .8);
+  transform: translateZ(1px);
+}
+.b-front::before {                 /* gold frame */
+  content: ''; position: absolute; inset: 6.5%; border: 1.5px solid #c9a24a; border-radius: 3px 7px 7px 3px;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0) , inset 0 0 0 4px rgba(0, 0, 0, 0), inset 0 0 0 5px rgba(201, 162, 74, .45);
+}
+.b-front svg { width: 34%; height: auto; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .8)); }
+.b-gold { color: #d9b45a; background: linear-gradient(180deg, #f3d98a, #b88a2e 60%, #e5c36a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.b-front .t1 { font-family: var(--sans); font-weight: 600; font-size: calc(var(--bw) * .052); letter-spacing: .16em; text-transform: uppercase; padding: 0 10%; line-height: 1.5; }
+.b-front .t2 { font-family: var(--display); font-weight: 500; font-size: calc(var(--bw) * .108); letter-spacing: .06em; text-transform: uppercase; }
+.b-front .t3 { font-family: var(--display); font-size: calc(var(--bw) * .07); letter-spacing: .08em; }
+.b-inside {
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(270deg, #d9d0bd, #f4eedf 10%, #f8f3e6);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #2a2418; text-align: center; padding: 12%;
+}
+.b-inside em { font-family: var(--display); font-style: normal; font-weight: 300; font-size: calc(var(--bw) * .2); line-height: 1; color: #1b1608; }
+.b-inside small { font-family: var(--sans); font-size: calc(var(--bw) * .055); letter-spacing: .12em; text-transform: uppercase; color: #6b5c3c; }
+.b-spine { position: absolute; left: -2px; top: 0; bottom: 0; width: 12px; border-radius: 4px 0 0 4px; transform: rotateY(-90deg) translateZ(0); transform-origin: left; background: linear-gradient(90deg, #000, #1d1d1f); }
+.book-hint { font-size: .78rem; color: rgba(247, 243, 234, .5); margin: -6px 0 18px; }
+
+.finish { overflow-y: auto; align-items: start; }
+.finish-card { margin: auto; }
+@media (prefers-reduced-motion: reduce) { .book, .slide-bg img { animation: none !important; } .b-cover { transition-duration: .01s !important; } }
+
+
+/* ============================================================
+   READER — the open Constitution, article by article
+   ============================================================ */
+.finish-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.reader {
+  position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px;
+  background: rgba(2, 5, 12, .78); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; overflow-y: auto;
+}
+.reader.show { opacity: 1; visibility: visible; }
+.r-close {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); right: 16px; z-index: 2;
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--glass); border: 1px solid var(--glass-line); font-size: 1.5rem; line-height: 1;
+}
+.r-close:hover { background: rgba(255, 255, 255, .18); }
+.r-book {
+  width: min(1020px, 100%); margin: auto; padding: clamp(10px, 1.6vw, 18px); border-radius: 16px;
+  background: linear-gradient(160deg, #1c1c1e, #050505 70%);
+  box-shadow: 0 60px 120px -30px rgba(0, 0, 0, .9), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 0 0 1px rgba(201, 162, 74, .35);
+  transform: translateY(24px) scale(.97); transition: transform 1s var(--ease-out) .1s;
+}
+.reader.show .r-book { transform: none; }
+.spread {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: min(520px, 66vh);
+  border-radius: 6px; overflow: hidden; perspective: 2000px;
+  background: #f6f0e0; color: #241d10;
+}
+.spread::after {                       /* gutter shadow */
+  content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 70px; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(60, 40, 10, .22) 45%, rgba(60, 40, 10, .3) 50%, rgba(60, 40, 10, .22) 55%, transparent);
+}
+.r-left, .r-right { padding: clamp(22px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; }
+.r-left { align-items: center; text-align: center; background: linear-gradient(270deg, #ece3cc, #f6f0e0 14%); }
+.r-right { background: linear-gradient(90deg, #ece3cc, #f8f3e6 14%); }
+.r-part { font-family: var(--sans); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: #7a6a45; max-width: 26ch; line-height: 1.6; }
+.r-num { font-family: var(--display); font-weight: 300; font-size: clamp(5rem, 14vw, 9.5rem); line-height: 1; letter-spacing: -.04em; margin-top: 14px; color: #1a1408; font-variation-settings: 'opsz' 144; }
+.r-word { font-family: var(--display); font-size: 1.3rem; color: #8a6a22; margin-top: 2px; }
+.r-chap { margin-top: 22px; padding-top: 16px; border-top: 1px solid #c9a24a; font-family: var(--display); font-size: 1.05rem; line-height: 1.45; color: #4a3f28; max-width: 28ch; }
+.r-text { font-family: var(--display); font-size: clamp(1.02rem, 1.7vw, 1.28rem); line-height: 1.72; color: #241d10; max-height: 52vh; overflow-y: auto; padding-right: 4px; }
+.r-text p + p { margin-top: .85em; }
+.r-text p::first-letter { color: #8a6a22; }
+.r-foot { margin-top: 20px; font-family: var(--sans); font-size: .8rem; color: #7a6a45; letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.r-content { transition: opacity .35s ease; }
+.r-content.swap { opacity: 0; }
+
+.leaf { position: absolute; top: 0; bottom: 0; width: 50%; opacity: 0; pointer-events: none; z-index: 3;
+  background: linear-gradient(90deg, #e9dfc4, #f8f3e6 30%, #efe6cd); box-shadow: 0 0 40px rgba(0, 0, 0, .35); }
+.leaf.next { right: 0; transform-origin: left center; }
+.leaf.prev { left: 0; transform-origin: right center; }
+.leaf.next.go { animation: turnNext .9s cubic-bezier(.6, 0, .3, 1); }
+.leaf.prev.go { animation: turnPrev .9s cubic-bezier(.6, 0, .3, 1); }
+@keyframes turnNext { 0% { opacity: 1; transform: rotateY(0); } 100% { opacity: 1; transform: rotateY(-180deg); } }
+@keyframes turnPrev { 0% { opacity: 1; transform: rotateY(0); } 100% { opacity: 1; transform: rotateY(180deg); } }
+
+.r-nav { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 4px 4px; flex-wrap: wrap; }
+.r-nav .btn { min-height: 46px; padding: 0 22px; }
+.r-jump {
+  min-height: 46px; padding: 0 14px; border-radius: 999px; background: var(--glass); color: var(--ivory);
+  border: 1px solid var(--glass-line); font: inherit; font-size: .9rem; max-width: 46vw;
+}
+.r-jump option { color: #111; }
+.r-note { text-align: center; font-size: .74rem; color: rgba(247, 243, 234, .5); padding: 8px 8px 2px; line-height: 1.5; }
+
+@media (max-width: 720px) {
+  .spread { grid-template-columns: 1fr; min-height: 0; }
+  .spread::after, .leaf { display: none; }
+  .r-left { flex-direction: row; gap: 16px; justify-content: flex-start; text-align: left; padding: 18px 22px; background: #ece3cc; flex-wrap: wrap; align-items: center; }
+  .r-left > div { margin: 0; }
+  .r-num { font-size: 3.6rem; margin-top: 0; }
+  .r-word { margin-top: 0; }
+  .r-chap { margin-top: 0; padding-top: 0; border-top: 0; flex-basis: 100%; max-width: none; font-size: .95rem; }
+  .r-part { flex-basis: 100%; max-width: none; }
+  .r-right { background: #f8f3e6; }
+  .r-text { max-height: 40vh; }
+  .btn-ghost.r-prev .lbl, .r-next .lbl { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) { .leaf.go { animation: none !important; } .r-content { transition: none; } }
+
+
+/* ============================================================
+   VIKTORINA + FLAG + ANTHEM
+   ============================================================ */
+.quiz {
+  position: fixed; inset: 0; z-index: 32; display: grid; place-items: center; padding: 18px; overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 30%, hsl(var(--hue) 55% 16% / .92), rgba(2, 5, 12, .94));
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s;
+}
+.quiz.show { opacity: 1; visibility: visible; }
+.q-card {
+  width: min(980px, 100%); margin: auto; padding: clamp(18px, 3vw, 36px); border-radius: 30px;
+  background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 50px 100px -30px rgba(0, 0, 0, .8);
+  transform: translateY(26px) scale(.98); transition: transform 1s var(--ease-out) .1s;
+}
+.quiz.show .q-card { transform: none; }
+.q-top { display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--ivory-dim); margin-bottom: clamp(14px, 2.4vw, 26px); }
+.q-bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.q-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #fff); transition: width .8s var(--ease); }
+.q-body { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: clamp(18px, 3.4vw, 44px); align-items: center; }
+.q-arch { --h: clamp(220px, 46vh, 400px); height: var(--h); width: calc(var(--h) * .78); margin: 0 auto; position: relative; }
+.q-arch::before { content: ''; position: absolute; inset: -11px; border: 1px solid hsl(42 80% 72% / .45); border-radius: 999px 999px 34px 34px; }
+.q-arch-in { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 999px 999px 22px 22px;
+  background: linear-gradient(160deg, hsl(var(--hue) 58% 26%), hsl(calc(var(--hue) + 40) 60% 10%)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7); }
+.q-arch-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; animation: kenburns 18s ease-in-out infinite alternate; }
+.q-arch-in img.on { opacity: 1; }
+.q-arch-in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(3, 8, 18, .55), transparent 55%); }
+.q-main h3 { font-family: var(--display); font-weight: 300; font-size: clamp(1.45rem, 3.3vw, 2.3rem); line-height: 1.2; letter-spacing: -.02em; margin-bottom: clamp(14px, 2vw, 24px); }
+.q-opts { display: grid; gap: 10px; }
+.q-opt {
+  display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; border-radius: 16px; min-height: 54px;
+  background: rgba(255, 255, 255, .07); border: 1px solid var(--glass-line); font-size: 1.02rem;
+  transition: transform .3s var(--ease-out), background .3s, border-color .3s, box-shadow .3s;
+}
+.q-opt b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .82rem; background: rgba(255, 255, 255, .12); }
+.q-opt:hover:not([disabled]) { transform: translateX(6px); background: rgba(255, 255, 255, .13); }
+.q-opt.right { background: rgba(46, 170, 90, .28); border-color: #4fd68a; box-shadow: 0 0 0 4px rgba(79, 214, 138, .14); animation: pop .6s var(--ease-out); }
+.q-opt.right b { background: #4fd68a; color: #04210f; }
+.q-opt.wrong { background: rgba(214, 70, 70, .25); border-color: #ff7b7b; animation: shake .5s; }
+.q-opt.wrong b { background: #ff7b7b; color: #2a0505; }
+.q-opt[disabled] { cursor: default; }
+.q-opt.dim { opacity: .45; }
+@keyframes pop { 0% { transform: scale(.97); } 50% { transform: scale(1.025); } 100% { transform: scale(1); } }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+.q-fb { min-height: 3.2em; margin: 16px 0 12px; color: var(--ivory-dim); line-height: 1.55; font-size: .96rem; }
+.q-fb strong { color: var(--gold); font-weight: 600; }
+#qNext { opacity: 0; visibility: hidden; transition: opacity .5s; }
+#qNext.show { opacity: 1; visibility: visible; }
+
+.q-result { text-align: center; padding: clamp(6px, 2vw, 20px) 0; }
+.q-result[hidden] { display: none; }
+.q-body[hidden] { display: none; }
+.flag-wrap { position: relative; width: min(520px, 80vw); margin: 18px auto 6px; padding-left: 12px; }
+.flag-wrap canvas { width: 100%; height: auto; display: block; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55)); }
+.pole { position: absolute; left: 0; top: -22px; bottom: -34px; width: 9px; border-radius: 5px;
+  background: linear-gradient(90deg, #6d6d6d, #f4f4f4 45%, #7c7c7c); box-shadow: 4px 0 14px rgba(0, 0, 0, .4); }
+.pole::before { content: ''; position: absolute; left: -3px; top: -14px; width: 15px; height: 15px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #d9b45a 55%, #8a6a22); box-shadow: 0 0 16px rgba(240, 200, 100, .55); }
+.q-big { font-family: var(--display); font-weight: 300; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: 1; letter-spacing: -.03em; margin-top: 28px; }
+.q-big small { font-size: .38em; color: var(--ivory-dim); letter-spacing: 0; }
+.q-msg { margin: 10px auto 0; max-width: 46ch; color: var(--ivory-dim); line-height: 1.6; }
+.anthem-box { display: inline-flex; align-items: center; gap: 12px; margin: 22px 0 6px; padding: 10px 18px 10px 12px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--glass-line); font-size: .9rem; color: var(--ivory-dim); }
+.eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 20px; }
+.eq i { width: 4px; height: 100%; background: var(--gold); border-radius: 2px; transform-origin: bottom; animation: eq 1s ease-in-out infinite; }
+.eq i:nth-child(2) { animation-delay: -.3s; } .eq i:nth-child(3) { animation-delay: -.6s; } .eq i:nth-child(4) { animation-delay: -.15s; }
+.eq.off i { animation-play-state: paused; transform: scaleY(.25); }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+.anthem-box button { width: 38px; height: 38px; border-radius: 50%; background: var(--ivory); color: #0a1424; display: grid; place-items: center; font-size: .8rem; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 16px; }
+
+@media (max-width: 720px) {
+  .q-body { grid-template-columns: 1fr; }
+  .q-arch { --h: clamp(150px, 26vh, 230px); }
+  .q-opt { padding: 12px 14px; font-size: .96rem; }
+}
+@media (prefers-reduced-motion: reduce) { .q-arch-in img, .eq i { animation: none !important; } }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .hud { gap: 12px; }
+  .counter { padding: 8px 13px; font-size: .85rem; }
+  .progress { gap: 4px; }
+  .arch { --h: clamp(180px, 40vh, 340px); }
+  .btn { padding: 0 20px; letter-spacing: .16em; }
+  .btn-solid { min-width: 140px; }
+  .btn-ghost .lbl { display: none; }
+  .btn-ghost { width: 52px; padding: 0; }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .arch { --h: clamp(260px, 44vh, 520px); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .slide { padding: 60px 5vw 86px; }
+  .content { flex-direction: row; gap: 5vw; max-width: 1000px; text-align: left; justify-content: center; }
+  .arch { --h: min(58vh, 300px); }
+  .copy { margin-top: 0; width: auto; max-width: 46ch; }
+  .content { --fs: min(clamp(2.4rem, min(8vw, 17vh), 5rem), calc(52vw / (var(--n, 8) * .66))); }
+  .text { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-base, .bg-photo-layer, .blob-wrap::before, .rays, .glow, .arch-in img { animation: none !important; }
+  .bg-photo-layer:first-child { opacity: .42; transform: none; }
+  .ch, .sub, .text, .content, .arch-in, .arch::before { transition-duration: .01s !important; transition-delay: 0s !important; }
+}
+
+/* ============================================================
+   CINEMATIC OPENING + CONSTITUTION BRAND MARK
+   ============================================================ */
+.intro-screen {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+  overflow: hidden; padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(191,145,61,.16), transparent 34%),
+    linear-gradient(145deg, #071426, #030711 72%);
+  opacity: 1; visibility: visible;
+  transition: opacity 1.15s cubic-bezier(.77,0,.18,1), visibility 1.15s;
+}
+.intro-screen::before, .intro-screen::after {
+  content: ''; position: absolute; width: min(78vw, 680px); aspect-ratio: 1;
+  border: 1px solid rgba(218,181,101,.14); border-radius: 50%;
+  box-shadow: 0 0 90px rgba(194,148,61,.08), inset 0 0 90px rgba(194,148,61,.05);
+  animation: introOrbit 18s linear infinite;
+}
+.intro-screen::after { width: min(58vw, 500px); animation-direction: reverse; border-style: dashed; opacity: .5; }
+@keyframes introOrbit { to { transform: rotate(360deg); } }
+.intro-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-content { position: relative; z-index: 1; width: min(560px, 100%); text-align: center; }
+.intro-seal {
+  width: clamp(92px, 16vw, 132px); aspect-ratio: 1; margin: 0 auto 26px;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(226,190,112,.7);
+  background: radial-gradient(circle, rgba(207,164,82,.16), rgba(255,255,255,.025) 68%);
+  box-shadow: 0 0 0 8px rgba(211,171,91,.045), 0 0 70px rgba(218,174,88,.2);
+  animation: sealReveal 1.5s cubic-bezier(.16,1,.3,1) both, sealFloat 5s ease-in-out 1.5s infinite;
+}
+.intro-seal svg { width: 58%; height: 58%; filter: drop-shadow(0 0 12px rgba(231,193,112,.45)); }
+@keyframes sealReveal { from { opacity: 0; transform: scale(.55) rotate(-28deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes sealFloat { 50% { translate: 0 -7px; } }
+.intro-kicker {
+  color: #d9b45a; font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+  opacity: 0; animation: introText .9s ease .35s forwards;
+}
+.intro-title {
+  margin-top: 13px; font: 300 clamp(2rem, 6vw, 3.7rem)/1.08 var(--display);
+  letter-spacing: -.035em; text-wrap: balance;
+  opacity: 0; animation: introText 1s cubic-bezier(.16,1,.3,1) .55s forwards;
+}
+.intro-subtitle {
+  margin-top: 15px; color: var(--ivory-dim); font-size: .95rem; letter-spacing: .04em;
+  opacity: 0; animation: introText .9s ease .8s forwards;
+}
+.intro-rule {
+  width: min(230px, 60%); height: 2px; margin: 32px auto 24px; overflow: hidden;
+  background: rgba(255,255,255,.12); border-radius: 5px;
+}
+.intro-rule span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, transparent, #d9b45a, #fff0bd);
+  animation: introProgress 2.7s cubic-bezier(.65,0,.35,1) .2s forwards; }
+@keyframes introProgress { to { transform: scaleX(1); } }
+@keyframes introText { to { opacity: 1; transform: none; } }
+.intro-enter {
+  border: 1px solid rgba(224,190,119,.45); border-radius: 999px;
+  padding: 12px 24px; color: #f4e4bd; background: rgba(255,255,255,.055);
+  letter-spacing: .16em; text-transform: uppercase; font-size: .72rem;
+  opacity: 0; animation: introText .8s ease 1.1s forwards;
+  transition: background .25s, transform .25s, box-shadow .25s;
+}
+.intro-enter:hover { background: rgba(218,177,91,.15); transform: translateY(-2px); box-shadow: 0 12px 35px rgba(190,145,60,.16); }
+.hud-brand {
+  display: inline-flex; align-items: center; gap: 9px; flex: none;
+  color: var(--ivory-dim); font-size: .7rem; letter-spacing: .13em; text-transform: uppercase;
+}
+.hud-brand-mark {
+  width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(217,180,90,.55); background: rgba(217,180,90,.08);
+  box-shadow: 0 0 22px rgba(217,180,90,.12);
+}
+.hud-brand-mark svg { width: 19px; height: 19px; }
+@media (max-width: 640px) {
+  .hud { gap: 10px; }
+  .hud-brand { gap: 0; }
+  .hud-brand-label { display: none; }
+  .hud-brand-mark { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-screen::before, .intro-screen::after, .intro-seal { animation: none !important; }
+  .intro-kicker, .intro-title, .intro-subtitle, .intro-enter { opacity: 1; animation: none; }
+  .intro-rule span { animation: none; transform: scaleX(1); }
+}
+
+
+
+/* ===== BLUE ARCH PORTAL THEME (user reference) ===== */
+:root { --hue: 228; }
+html, body { background: #080d24; }
+.bg-photo { background: radial-gradient(ellipse at 50% 34%, #202b82 0%, #10183f 42%, #070b1c 100%); }
+.bg-photo-layer { opacity: 0; filter: saturate(.88) contrast(1.03) brightness(.72); }
+.bg-photo::after { background: linear-gradient(180deg, rgba(5,8,25,.58), rgba(4,7,20,.86)); }
+.slide-bg::before {
+  background-image: url("data:image/webp;base64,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");
+  background-size: min(88vw, 760px) auto;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  opacity: .78;
+  filter: saturate(1.12) brightness(.92) contrast(1.04);
+  transform: scale(1.02);
+  animation: bluePortalDrift 26s ease-in-out infinite alternate;
+}
+.slide-bg::after {
+  background: linear-gradient(180deg, rgba(5,8,28,.24), rgba(4,8,25,.56) 62%, rgba(3,6,19,.82)),
+              radial-gradient(ellipse at 50% 36%, rgba(56,75,220,.22), rgba(4,7,22,.68) 78%);
+}
+@keyframes bluePortalDrift {
+  from { transform: scale(1.02) translateY(0); }
+  to { transform: scale(1.09) translateY(-.8%); }
+}
+@media (max-width: 640px) {
+  .slide-bg::before { background-size: min(112vw, 620px) auto; background-position: center 38%; opacity: .68; }
+}
+
+</style>
+<style>
+
+/* ===== UZBEKISTAN PHOTO BACKDROP — refreshed ===== */
+.bg-photo-layer {
+  opacity: 0;
+  filter: saturate(.88) contrast(1.03) brightness(.72);
+  animation: uzPhotoFade 50s infinite ease-in-out, photoDrift 50s infinite alternate ease-in-out !important;
+}
+.bg-photo-layer:nth-child(1) { animation-delay: 0s, 0s !important; }
+.bg-photo-layer:nth-child(2) { animation-delay: -10s, -10s !important; }
+.bg-photo-layer:nth-child(3) { animation-delay: -20s, -20s !important; }
+.bg-photo-layer:nth-child(4) { animation-delay: -30s, -30s !important; }
+.bg-photo-layer:nth-child(5) { animation-delay: -40s, -40s !important; }
+@keyframes uzPhotoFade {
+  0%, 5% { opacity: 0; }
+  12%, 30% { opacity: .2; }
+  38%, 100% { opacity: 0; }
+}
+/* Remove the previous blue arch image; keep only the page's subtle photo atmosphere. */
+.slide-bg::before { display: none !important; content: none !important; }
+.slide-bg::after {
+  background: linear-gradient(180deg, rgba(5,8,22,.40), rgba(4,7,20,.66)) !important;
+}
+.slide-bg img.loaded { opacity: .2 !important; filter: blur(18px) saturate(1.12) brightness(.65) !important; }
+/* Keep the visual background quiet so Constitution text remains readable. */
+
+</style>
+</head>
+
+<body>
+
+<!-- Cinematic opening -->
+<div class="intro-screen" id="introScreen" aria-label="Konstitutsiya kuni">
+  <div class="intro-content">
+    <div class="intro-seal" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="43" stroke="#d9b45a" stroke-width="1.6"/>
+        <circle cx="50" cy="50" r="35" stroke="#d9b45a" stroke-opacity=".55"/>
+        <path d="M23 36c10-5 18-3 27 3 9-6 17-8 27-3v31c-10-5-18-3-27 3-9-6-17-8-27-3V36Z" stroke="#f0d28d" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 39v31" stroke="#f0d28d" stroke-width="2"/>
+        <path d="m50 12 3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1L50 12Z" fill="#d9b45a"/>
+      </svg>
+    </div>
+    <div class="intro-kicker">8-dekabr · O‘zbekiston</div>
+    <h1 class="intro-title">O‘zbekiston Respublikasi<br>Konstitutsiyasi</h1>
+    <p class="intro-subtitle">Asosiy qonun. Huquq. Erkinlik. Kelajak.</p>
+    <div class="intro-rule"><span></span></div>
+    <button class="intro-enter" id="introEnter">Sayohatni boshlash <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<!-- Animated background -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-photo" aria-hidden="true"><div class="bg-photo-layer"></div><div class="bg-photo-layer"></div><div class="bg-photo-layer"></div><div class="bg-photo-layer"></div><div class="bg-photo-layer"></div></div>
+  <div class="bg-base"></div>
+  <div class="blob-wrap blob-a"></div>
+  <div class="blob-wrap blob-b"></div>
+  <div class="blob-wrap blob-c"></div>
+  <div class="rays"></div>
+  <div class="rays two"></div>
+  <div class="glow"></div>
+  <canvas id="particles"></canvas>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<!-- HUD: counter + progress -->
+<header class="hud">
+  <div class="hud-brand" aria-label="O‘zbekiston Konstitutsiyasi">
+    <span class="hud-brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#d9b45a" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M3.5 6.5c3-1.6 5.7-1.1 8.5.8 2.8-1.9 5.5-2.4 8.5-.8v11c-3-1.6-5.7-1.1-8.5.8-2.8-1.9-5.5-2.4-8.5-.8v-11Z"/>
+        <path d="M12 7.3v11"/>
+      </svg>
+    </span>
+    <span class="hud-brand-label">Konstitutsiya</span>
+  </div>
+  <div class="counter" aria-live="polite" aria-atomic="true"><b id="cur">01</b><i>/10</i></div>
+  <nav class="progress" id="progress" aria-label="Boblar"></nav>
+</header>
+
+<!-- Pages are generated from the PAGES array below -->
+<main class="stage" id="stage" data-dir="next"></main>
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="btn btn-ghost" id="back" aria-label="Orqaga">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    <span class="lbl">Orqaga</span>
+  </button>
+  <button class="btn btn-solid" id="next">
+    <span id="nextLbl">Keyingi</span>
+    <svg id="nextIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- Finish overlay -->
+<div class="finish" id="finish" role="dialog" aria-modal="true" aria-labelledby="finishTitle" aria-hidden="true">
+  <div class="finish-card">
+    <div class="book-scene">
+      <button class="book" id="book" aria-label="Konstitutsiya kitobini ochish yoki yopish" aria-pressed="false" style="background:none;border:0;padding:0">
+        <div class="b-back"></div>
+        <div class="b-pages"><div><b>O‘zbekiston Respublikasining Konstitutsiyasi</b><i></i><span>1992-yil 8-dekabrda qabul qilingan</span></div></div>
+        <div class="b-spine"></div>
+        <div class="b-cover">
+          <div class="b-front">
+            <div class="t1 b-gold">O‘zbekiston Respublikasi</div>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d98a"/><stop offset=".6" stop-color="#b88a2e"/><stop offset="1" stop-color="#e5c36a"/></linearGradient></defs>
+              <g fill="none" stroke="url(#gd)" stroke-width="2.2"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="36" stroke-width="1"/>
+              <path d="M50 10l9.5 22.8L84 28l-4.9 24.4L96 66l-23 4-8 24-15-19-15 19-8-24-23-4 16.9-13.6L21 28l24.5 4.8z" stroke-width="1.6" transform="scale(.62) translate(31 31)"/></g>
+              <circle cx="50" cy="50" r="5" fill="url(#gd)"/></svg>
+            <div class="t2 b-gold">Konstitutsiya</div>
+            <div class="t3 b-gold">1992</div>
+          </div>
+          <div class="b-inside"><small>8-dekabr</small><em>1992</em><small>Konstitutsiya kuni</small></div>
+        </div>
+      </button>
+    </div>
+    <p class="book-hint">Kitobni bosib ochishingiz yoki yopishingiz mumkin</p>
+    <p class="uz">8-dekabr</p>
+    <h2 id="finishTitle">Konstitutsiya kuni muborak!</h2>
+    <p>O‘n bobni birga ko‘rib chiqqaningiz uchun rahmat. Har yili 8-dekabr mamlakat qonunlari ular bilan yashayotgan odamlarga tegishli ekanini eslatadi.</p>
+    <div class="finish-actions">
+      <button class="btn btn-solid" id="quizBtn">Viktorina</button>
+      <button class="btn btn-ghost" id="readBtn">Moddalarni o‘qish</button>
+      <button class="btn btn-ghost" id="restart">Qaytadan boshlash</button>
+    </div>
+    <small>Suratlar: Wikimedia Commons va Unsplash.</small>
+  </div>
+</div>
+
+
+<!-- Reader: the Constitution, article by article -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Konstitutsiya moddalari" aria-hidden="true">
+  <button class="r-close" id="rClose" aria-label="Yopish">&times;</button>
+  <div class="r-book">
+    <div class="spread" id="spread">
+      <section class="r-left r-content" id="rLeft">
+        <div class="r-part" id="rPart"></div>
+        <div class="r-num" id="rNum"></div>
+        <div class="r-word" id="rWord"></div>
+        <div class="r-chap" id="rChap"></div>
+      </section>
+      <section class="r-right r-content" id="rRight">
+        <article class="r-text" id="rText" tabindex="0"></article>
+        <div class="r-foot" id="rCount"></div>
+      </section>
+      <div class="leaf next" id="leafNext" aria-hidden="true"></div>
+      <div class="leaf prev" id="leafPrev" aria-hidden="true"></div>
+    </div>
+    <nav class="r-nav" aria-label="Moddalar bo‘ylab">
+      <button class="btn btn-ghost r-prev" id="rPrev" aria-label="Oldingi modda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="lbl">Oldingi</span>
+      </button>
+      <select class="r-jump" id="rJump" aria-label="Moddaga o‘tish"></select>
+      <button class="btn btn-solid r-next" id="rNext" aria-label="Keyingi modda" style="min-width:0">
+        <span class="lbl">Keyingi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </nav>
+    <p class="r-note">Umumiy ma’lumot va yangi tahrir haqidagi sahifalar Vikipediya (o‘zbekcha) maqolasiga asoslangan. Moddalar 2023-yil tahriridan tanlab olingan, matn o‘zbek tiliga tarjima qilingan va ayrim moddalardan faqat dastlabki qismlar berilgan. Rasmiy va to‘liq matn: lex.uz</p>
+  </div>
+</div>
+
+<!-- Viktorina -->
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Viktorina" aria-hidden="true">
+  <button class="r-close" id="qClose" aria-label="Yopish">&times;</button>
+  <div class="q-card">
+    <div class="q-top"><span id="qCount">1 / 10</span><div class="q-bar"><i id="qBar"></i></div><span id="qScore">0 ball</span></div>
+    <div class="q-body" id="qBody">
+      <figure class="q-arch"><div class="q-arch-in"><img id="qImg" alt=""></div></figure>
+      <div class="q-main">
+        <h3 id="qText"></h3>
+        <div class="q-opts" id="qOpts"></div>
+        <p class="q-fb" id="qFb" aria-live="polite"></p>
+        <button class="btn btn-solid" id="qNext">Keyingi savol</button>
+      </div>
+    </div>
+    <div class="q-result" id="qResult" hidden>
+      <div class="flag-wrap"><div class="pole"></div><canvas id="flagCv" width="600" height="360" aria-label="O‘zbekiston davlat bayrog‘i hilpirab turibdi" role="img"></canvas></div>
+      <div class="q-big" id="qBig"></div>
+      <p class="q-msg" id="qMsg"></p>
+      <div class="anthem-box"><button id="anthemBtn" aria-label="Madhiyani to‘xtatish yoki davom ettirish">❚❚</button><span class="eq" id="eq"><i></i><i></i><i></i><i></i></span><span id="anthemLbl">O‘zbekiston Respublikasi Davlat madhiyasi</span></div>
+      <audio id="anthem" preload="none"></audio>
+      <div class="q-actions"><button class="btn btn-solid" id="qAgain">Qayta urinish</button><button class="btn btn-ghost" id="qHome">Boshiga qaytish</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==========================================================
+     CONTENT — ten chapters. Each page has its own hue, title,
+     photograph (primary + backups) and short text.
+     ========================================================== */
+  // Source helpers. "c:" = Wikimedia Commons file, "u:" = Unsplash photo (short id),
+// "g:" = generic Unsplash CDN id (last-resort backups)
+const SRC = ref => {
+    const [kind, v] = [ref.slice(0, 1), ref.slice(2)];
+    if (kind === 'c') return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(v)}?width=1100`;
+    if (kind === 'u') return `https://unsplash.com/photos/${v}/download?force=true&w=1100`;
+    return `https://images.unsplash.com/photo-${v}?auto=format&fit=crop&w=1100&q=75`;
+  };
+
+  const PAGES = [
+    { title: '8-DEKABR', sub: 'O‘zbekiston Konstitutsiyasi kuni',
+      text: 'Har yili 8-dekabr kuni O‘zbekiston Konstitutsiyasi qabul qilingan kun nishonlanadi. Bu kunning ma’nosini o‘n qadamda kashf eting.',
+      hue: 215, sx: -8, sy: -4,
+      alt: 'Samarqanddagi Registon maydoni kechqurun yoritilgan',
+      img: ['u:t2UwQJ_tLKc', 'c:Registan square at night Samarkand.jpg', 'u:IFlbZJgP2S8', 'g:1519681393784-d120267933ba'] },
+
+    { title: '1992', sub: 'Hammasi shu kundan boshlandi',
+      text: '1992-yil 8-dekabrda Oliy Kengash mustaqil O‘zbekistonning birinchi Konstitutsiyasini qabul qildi — yangi davlat qonunlarining poydevori.',
+      hue: 38, sx: 10, sy: 5,
+      alt: 'Toshkentdagi mashhur bino yonidan o‘tayotgan odamlar',
+      img: ['u:R4LX8_DdM5E', 'u:Uw_YVaz0tUI', 'g:1450101499163-c8848c66ca85'] },
+
+    { title: 'Mustaqillik', sub: 'Yangi tong',
+      text: 'O‘zbekiston 1991-yil 31-avgustda mustaqilligini e’lon qildi. Konstitutsiya bu mustaqillikka yozma va mustahkam shakl berdi.',
+      hue: 14, sx: -12, sy: 8,
+      alt: 'Toshkent ustida ko‘tarilayotgan quyosh',
+      img: ['u:QbBrnxvr6fI', 'u:zHJiHLytlhE', 'g:1470252649378-9c29740c9fa8'] },
+
+    { title: 'Huquqlar', sub: 'Markazda inson',
+      text: 'Konstitutsiya inson hayoti, erkinligi va qadr-qimmatini eng oliy qadriyat deb biladi va har bir fuqaroning qonun oldida tengligini kafolatlaydi.',
+      hue: 168, sx: 12, sy: -6,
+      alt: 'Registon maydonini tomosha qilayotgan odamlar',
+      img: ['c:People watching Registan Square.jpg', 'u:X3w_mlUDnwc', 'u:EFlllMFQMkI', 'g:1529156069898-49953e39b3ac'] },
+
+    { title: 'Muvozanat', sub: 'Hokimiyatning uch tarmog‘i',
+      text: 'Hokimiyat qonun chiqaruvchi, ijro etuvchi va sud tarmoqlariga bo‘lingan, shuning uchun uning barchasi bir kishining qo‘lida to‘planmaydi.',
+      hue: 255, sx: -6, sy: 10,
+      alt: 'Registondagi uchta madrasa',
+      img: ['c:Registan three madrasahs Samarkand.jpg', 'u:kqofi10wLeQ', 'g:1589829545856-d10d557cf95f'] },
+
+    { title: 'Bilim', sub: 'Hamma uchun ta’lim',
+      text: 'Har bir fuqaro ta’lim olish huquqiga ega, davlat esa bepul umumiy ta’limni kafolatlaydi — har bir avlod yaxshi start oladi.',
+      hue: 196, sx: 8, sy: 8,
+      alt: 'Samarqanddagi gumbazli madrasa musaffo osmon ostida',
+      img: ['u:TWUwwR-ToVI', 'u:hvLu3ABC1n0', 'u:JRpE5XBwlg0', 'g:1523050854058-8df90110c9f1'] },
+
+    { title: 'Meros', sub: 'Chuqur ildizlar',
+      text: 'Samarqanddan Buxoro va Xivagacha — Konstitutsiya har bir kishini mamlakatning tarixiy va madaniy merosini asrashga chorlaydi.',
+      hue: 184, sx: -10, sy: -8,
+      alt: 'Bulutli osmon ostidagi Registon majmuasi',
+      img: ['c:Registan Cloudy Day.jpg', 'u:P136LIsgcSg', 'c:Samarkand, Registan.jpg', 'g:1596484552834-6a58f850e0a1'] },
+
+    { title: 'Toshkent', sub: 'Poytaxt',
+      text: 'Toshkent — Konstitutsiya belgilagan davlat organlarining joylashgan shahri, millat qarorlari shakllanadigan maskan.',
+      hue: 292, sx: 6, sy: -10,
+      alt: 'Toshkentdagi zamonaviy bino daraxt shoxlari ortida',
+      img: ['u:uUANQ5P-x9E', 'u:eK7Q7phvASI', 'g:1477959858617-67f85cf4f1df'] },
+
+    { title: 'Yer', sub: 'Yer va uning odamlari',
+      text: 'Yer, suv va tabiiy boyliklar milliy boylik sifatida muhofaza qilinadi — ulardan bizdan keyingilarni o‘ylab foydalanish kerak.',
+      hue: 146, sx: -14, sy: 4,
+      alt: 'Toshkent yaqinidagi Chimyon tog‘lari va yashil o‘tloq',
+      img: ['u:zyoRx9ZBZ84', 'u:UWRs8cmoMhc', 'u:JS-i74YR9cA', 'g:1506905925346-21bda4d32df4'] },
+
+    { title: 'Yangilanish', sub: 'Tirik matn',
+      text: '2023-yil aprel oyida fuqarolar Konstitutsiyaning yangi tahriri bo‘yicha referendumda ovoz berdi; u o‘sha yilning may oyida kuchga kirdi. Matn mamlakat bilan birga rivojlanadi.',
+      hue: 330, sx: 10, sy: 10,
+      alt: 'Samarqanddagi yoritilgan bino tunda',
+      img: ['u:IFlbZJgP2S8', 'u:hvLu3ABC1n0', 'g:1519501025264-65ba15a82390'] }
+  ];
+  const N = PAGES.length;
+
+  /* ==========================================================
+     BUILD DOM
+     ========================================================== */
+  const $ = s => document.querySelector(s);
+  const stage = $('#stage'), progress = $('#progress');
+  const curEl = $('#cur'), backBtn = $('#back'), nextBtn = $('#next');
+  const nextLbl = $('#nextLbl'), nextIcon = $('#nextIcon');
+  const finish = $('#finish'), restartBtn = $('#restart'), book = $('#book');
+  let bookTimer = 0;
+  const pad = n => String(n).padStart(2, '0');
+  const ARROW = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+  const CHECK = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+
+  PAGES.forEach((p, i) => {
+    const el = document.createElement('section');
+    el.className = 'slide';
+    el.setAttribute('aria-label', `${i + 1}-sahifa, ${N} tadan: ${p.title}`);
+    const tag = i === 0 ? 'h1' : 'h2';
+    const letters = [...p.title].map((c, k) =>
+      `<span class="ch" aria-hidden="true" style="--i:${k}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+    el.innerHTML = `
+      <div class="slide-bg" aria-hidden="true"><img alt=""></div>
+      <div class="content" style="--n:${[...p.title].length}">
+        <figure class="arch"><div class="arch-in"><img alt="${p.alt}" decoding="async"></div></figure>
+        <div class="copy">
+          <${tag} class="title" aria-label="${p.title}">${letters}</${tag}>
+          <p class="sub">${p.sub}</p>
+          <p class="text">${p.text}</p>
+        </div>
+      </div>`;
+    stage.appendChild(el);
+
+    const seg = document.createElement('button');
+    seg.className = 'seg';
+    seg.setAttribute('aria-label', `${i + 1}-sahifaga o‘tish: ${p.title}`);
+    seg.innerHTML = '<span></span>';
+    seg.addEventListener('click', () => go(i));
+    progress.appendChild(seg);
+  });
+  const slides = [...stage.children];
+  const segs = [...progress.children];
+
+  /* ==========================================================
+     IMAGES — try each candidate; if every one fails, the arch
+     keeps its painted gradient so nothing ever looks broken.
+     ========================================================== */
+  function loadImage(page, imgEl) {
+    const queue = page.img.map(SRC);
+    const attempt = () => {
+      if (!queue.length) return;                      // painted fallback stays
+      const url = queue.shift();
+      const probe = new Image();
+      let done = false;
+      const fail = () => { if (!done) { done = true; attempt(); } };
+      const timer = setTimeout(fail, 9000);
+      probe.onload = () => {
+        if (done) return; done = true; clearTimeout(timer);
+        imgEl.src = url;
+        const bg = imgEl.closest('.slide').querySelector('.slide-bg img');
+        bg.src = url;
+        requestAnimationFrame(() => { imgEl.classList.add('loaded'); bg.classList.add('loaded'); });
+      };
+      probe.onerror = () => { clearTimeout(timer); fail(); };
+      probe.src = url;
+    };
+    attempt();
+  }
+  // Load page 1 first, then the rest in order
+  const order = [0, ...PAGES.map((_, i) => i).slice(1)];
+  order.forEach((i, k) => setTimeout(() => loadImage(PAGES[i], slides[i].querySelector('.arch-in img')), k * 120));
+
+  /* ==========================================================
+     NAVIGATION
+     ========================================================== */
+  let cur = -1, busy = false;
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function paint(i) {
+    const p = PAGES[i];
+    root.style.setProperty('--hue', p.hue);
+    root.style.setProperty('--sx', p.sx);
+    root.style.setProperty('--sy', p.sy);
+    curEl.textContent = pad(i + 1);
+    curEl.classList.remove('tick'); void curEl.offsetWidth; curEl.classList.add('tick');
+    segs.forEach((s, k) => {
+      s.classList.toggle('active', k === i);
+      s.classList.toggle('done', k < i);
+      s.setAttribute('aria-current', k === i ? 'step' : 'false');
+    });
+    backBtn.disabled = i === 0;
+    const last = i === N - 1;
+    nextLbl.textContent = last ? 'Yakunlash' : 'Keyingi';
+    nextIcon.innerHTML = last ? CHECK : ARROW;
+    nextBtn.setAttribute('aria-label', last ? 'Yakunlash' : 'Keyingi');
+  }
+
+  function go(i) {
+    if (busy || i === cur || i < 0 || i >= N) return;
+    busy = true;
+    const prev = slides[cur];
+    stage.dataset.dir = i > cur ? 'next' : 'prev';
+    if (prev) {
+      prev.classList.remove('active');
+      prev.classList.add('leaving');
+      setTimeout(() => prev.classList.remove('leaving'), 950);
+    }
+    cur = i;
+    void stage.offsetWidth;                  // commit the direction before entering
+    slides[cur].classList.add('active');
+    paint(cur);
+    setTimeout(() => { busy = false; }, 1000);
+  }
+
+  function next() { cur === N - 1 ? openFinish() : go(cur + 1); }
+  function back() { go(cur - 1); }
+
+  function setBook(open) { book.classList.toggle('open', open); book.setAttribute('aria-pressed', String(open)); }
+  book.addEventListener('click', () => setBook(!book.classList.contains('open')));
+
+  function openFinish() {
+    finish.classList.add('show'); finish.setAttribute('aria-hidden', 'false');
+    clearTimeout(bookTimer);
+    bookTimer = setTimeout(() => setBook(true), 1300);
+    restartBtn.focus({ preventScroll: true });
+  }
+  function closeFinish() {
+    finish.classList.remove('show'); finish.setAttribute('aria-hidden', 'true');
+    clearTimeout(bookTimer); setBook(false);
+    nextBtn.focus({ preventScroll: true });
+  }
+
+
+  /* ==========================================================
+     READER DATA — selected articles of the 2023 edition (Uzbek)
+     ========================================================== */
+  const P1 = 'Birinchi qism. Asosiy tamoyillar';
+  const P2 = 'Ikkinchi qism. Inson va fuqarolarning asosiy huquq, erkinlik va burchlari';
+  const P3 = 'Uchinchi qism. Jamiyat va shaxs';
+  const P5 = 'Beshinchi qism. Davlat hokimiyatining tashkil etilishi';
+  const PC = 'Yangi tahrirning 10 ta asosiy o‘zgarishi';
+  const ARTICLES = [
+    { n: '2023', word: 'tahrir', part: '1992-yil 8-dekabr', chap: 'O‘zbekiston Respublikasi Konstitutsiyasi',
+      t: ['O‘zbekiston Respublikasi Konstitutsiyasi 1992-yil 8-dekabrda qabul qilingan. 2023-yil 30-aprelda o‘tkazilgan referendumda uning yangi tahriri qabul qilindi va u 2023-yil 1-mayda kuchga kirdi.',
+          'Keyingi sahifalarda Konstitutsiya haqida umumiy ma’lumot, yangi tahrirning asosiy o‘zgarishlari va shu tahrirdan tanlangan moddalar keltirilgan. Sahifani «Keyingi» tugmasi yoki o‘ng-chap strelkalar bilan varaqlang.'] },
+    { n: '?', word: 'Konstitutsiya', label: 'Konstitutsiya nima?', part: 'Umumiy ma’lumot', chap: 'Atama va umumiy xususiyatlari',
+      t: ['«Konstitutsiya» so‘zi lotincha «constitutio» so‘zidan olingan va fransuz tili orqali kirib kelgan. Konstitutsiya qadimdan davlatning oliy qonuni vazifasini o‘tab kelgan.',
+          'Zamonaviy yozma konstitutsiya davlat organlariga muayyan vakolatlar beradi va ulardan konstitutsiya cheklovlariga rioya qilishni talab qiladi. Skott Gordonning fikricha, siyosiy tashkilot fuqarolarning, jumladan ozchilikda bo‘lishi mumkinlarning ham manfaat va erkinliklarini himoya qilish uchun hokimiyat ustidan nazorat mexanizmlarini o‘z ichiga olgan darajada konstitutsiyaviydir.'] },
+    { n: '155', word: 'ta modda', label: 'Yangi tahrir raqamlarda', part: 'Yangi tahrir', chap: '2023-yil 1-mayda kuchga kirgan Konstitutsiya',
+      t: ['2023-yil 1-maydan kuchga kirgan Konstitutsiya taxminan 65 foizga yangilandi.',
+          '1992-yildan buyon unga 15 marta o‘zgartirish kiritilgan edi. Bu safar o‘zgarishlar ko‘lami katta bo‘lgani uchun hujjatning yangi tahriri qabul qilindi.',
+          'Moddalar soni 128 tadan 155 taga, normalar soni esa 275 tadan 434 taga oshdi.'] },
+    { n: '1', word: '-o‘zgarish', label: '1-o‘zgarish: davlat tavsifi', part: PC, chap: 'Huquqiy, ijtimoiy va dunyoviy davlat',
+      t: ['1-moddadagi «O‘zbekiston — suveren demokratik respublika» ifodasi o‘rniga endi O‘zbekiston boshqaruvning respublika shakliga ega bo‘lgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat deb belgilandi.',
+          '154-modda 1-moddadagi qoidalarni qayta ko‘rib chiqish mumkin emasligini belgilaydi.'] },
+    { n: '2', word: '-o‘zgarish', label: '2-o‘zgarish: to‘g‘ridan-to‘g‘ri amal qilish', part: PC, chap: 'Konstitutsiya to‘g‘ridan-to‘g‘ri amal qiladi',
+      t: ['15-moddaga Konstitutsiya mamlakatning butun hududida oliy yuridik kuchga ega bo‘lishi, to‘g‘ridan-to‘g‘ri amal qilishi va yagona huquqiy makonning asosini tashkil etishi haqidagi qoida qo‘shildi.',
+          'Bu fuqarolarga nafaqat qonunlarga, balki bevosita Konstitutsiya normalariga tayanib ish yuritish, jumladan sudga murojaat qilish imkonini beradi.'] },
+    { n: '3', word: '-o‘zgarish', label: '3-o‘zgarish: imtiyozlar', part: PC, chap: 'Imtiyozlar faqat qonun bilan',
+      t: ['19-moddaning (avvalgi 18-modda) ikkinchi qismi o‘zgartirildi: imtiyozlar faqat qonunga muvofiq belgilanadi va ijtimoiy adolat tamoyillariga mos bo‘lishi shart.',
+          'Shu paytgacha turli sohalardagi imtiyozlar ko‘pincha qonunosti hujjatlari — qaror va farmonlar bilan ham belgilanar edi. Endi bunga yo‘l qo‘yilmaydi.'] },
+    { n: '4', word: '-o‘zgarish', label: '4-o‘zgarish: noaniqliklar', part: PC, chap: 'Barcha noaniqliklar — inson foydasiga',
+      t: ['Inson bilan davlat organlarining o‘zaro munosabatlarida yuzaga keladigan qonunchilikdagi barcha ziddiyat va noaniqliklar inson foydasiga talqin etiladi.',
+          'Ya’ni qonunda aniq belgilanmagan masalada ziddiyat chiqsa, masala davlat foydasiga emas, inson foydasiga hal etiladi.'] },
+    { n: '5', word: '-o‘zgarish', label: '5-o‘zgarish: cheklash shartlari', part: PC, chap: 'Huquqlarni cheklash shartlari',
+      t: ['Inson huquq va erkinliklari faqat qonunga muvofiq va faqat konstitutsiyaviy tuzumni, aholi salomatligini, ijtimoiy axloqni, boshqa shaxslarning huquq va erkinliklarini himoya qilish, jamoat xavfsizligi va tartibini ta’minlash uchun zarur doirada cheklanishi mumkin.',
+          'Xuddi shu qoidalar axborot izlash, olish va tarqatish huquqiga ham taalluqli; bunga davlat sirlari yoki qonun bilan qo‘riqlanadigan boshqa sirlar oshkor etilishining oldini olish ham qo‘shilgan.'] },
+    { n: '6', word: '-o‘zgarish', label: '6-o‘zgarish: o‘qituvchilar', part: PC, chap: 'O‘qituvchilar haqida alohida modda',
+      t: ['52-modda o‘qituvchi mehnatini jamiyat va davlat rivojlanishining, sog‘lom va barkamol avlodni shakllantirishning, xalqning ma’naviy va madaniy salohiyatini saqlash va boyitishning asosi sifatida e’tirof etadi.',
+          'Davlat o‘qituvchilarning sha’ni va qadr-qimmatini himoya qilishga, ularning ijtimoiy va moddiy farovonligi hamda kasbiy o‘sishiga g‘amxo‘rlik qiladi.'] },
+    { n: '7', word: '-o‘zgarish', label: '7-o‘zgarish: yer', part: PC, chap: 'Yer xususiy mulk bo‘lishi mumkin',
+      t: ['Konstitutsiya loyihasining birlamchi versiyasida qishloq xo‘jaligiga mo‘ljallangan yerlarni xususiylashtirish mumkin emasligiga ishora qilingan edi. Qabul qilingan matndan bunday cheklov olib tashlandi.',
+          'Endi yer qonunda nazarda tutilgan shartlar va tartibda, undan oqilona foydalanish va uni umummilliy boylik sifatida muhofaza qilishni ta’minlagan holda xususiy mulk bo‘lishi mumkin.'] },
+    { n: '8', word: '-o‘zgarish', label: '8-o‘zgarish: OAV', part: PC, chap: 'Ommaviy axborot vositalari',
+      t: ['Ommaviy axborot vositalari erkindir va qonunga muvofiq ish olib boradi. Davlat ularning faoliyati erkinligini kafolatlaydi, ular esa taqdim etayotgan axborotning ishonchliligi uchun javobgardir.',
+          'Senzuraga yo‘l qo‘yilmaydi. OAV faoliyatiga to‘sqinlik qilish yoki aralashish qonunga muvofiq javobgarlikka sabab bo‘ladi — bu javobgarlik endi konstitutsiya darajasida belgilangan.'] },
+    { n: '9', word: '-o‘zgarish', label: '9-o‘zgarish: davlat boshqaruvi', part: PC, chap: 'Davlat boshqaruvidagi o‘zgarishlar',
+      t: ['Prezidentning vakolat muddati yetti yil bo‘ldi. Bosh vazir nomzodini endi prezident taqdim etadi. Senatorlar soni 100 nafardan 65 nafarga tushirildi: har bir hududdan to‘rt nafardan saylanadi, prezident esa to‘qqiz nafarini tayinlaydi.',
+          'Qonunchilik palatasi qonunlar bo‘yicha qo‘shimcha vakolat oldi. Konstitutsiyaviy sud sudyalari qayta saylanish huquqisiz o‘n yillik muddatga saylanadi.',
+          'Bir lavozimni ketma-ket ikki martadan ortiq egallamaslik qoidasi prezidentdan tashqari boshqa yuqori mansabdorlarga, jumladan hokimlarga ham tatbiq etiladi.'] },
+    { n: '10', word: '-o‘zgarish', label: '10-o‘zgarish: mahalliy hokimiyat', part: PC, chap: 'Mahalliy davlat hokimiyati',
+      t: ['Mahalliy davlat hokimiyatida ham o‘zgarishlar kiritildi: hokimlar endi kengash raisligidan ketadi.'] },
+    { n: '+', word: 'normalar', label: 'Boshqa qo‘shilgan normalar', part: 'Yangi tahrir', chap: 'Konstitutsiyaga qo‘shilgan boshqa qoidalar',
+      t: ['O‘zbekistonda o‘lim jazosi taqiqlanadi.',
+          'Shaxsning o‘z aybini tan olishi unga qarshi yagona dalil bo‘lsa, u aybdor deb topilishi yoki jazolanishi mumkin emas. Qonunni buzib olingan dalillardan odil sudlovda foydalanib bo‘lmaydi.',
+          'Har kim o‘zi haqidagi noto‘g‘ri ma’lumotlarning tuzatilishini va qonunga xilof yig‘ilgan ma’lumotlarning yo‘q qilinishini talab qilishga haqli. Davlat Internetdan foydalanish uchun shart-sharoit yaratadi.'] },
+    // ---- tanlangan moddalar ----
+    { n: '1', part: P1, chap: 'I bob. Davlat suvereniteti',
+      t: ['O‘zbekiston — respublika boshqaruv shakliga ega bo‘lgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlatdir.', 'Davlatning O‘zbekiston Respublikasi va O‘zbekiston degan nomlari bir ma’noni anglatadi.'] },
+    { n: '2', part: P1, chap: 'I bob. Davlat suvereniteti',
+      t: ['Davlat xalq irodasini ifoda etadi va uning manfaatlariga xizmat qiladi. Davlat organlari va mansabdor shaxslar jamiyat va fuqarolar oldida mas’uldirlar.'] },
+    { n: '3', part: P1, chap: 'I bob. Davlat suvereniteti',
+      t: ['O‘zbekiston Respublikasi o‘zining milliy-davlat va ma’muriy-hududiy tuzilishini, davlat hokimiyati va boshqaruvi tizimini belgilaydi, mustaqil ichki va tashqi siyosat yuritadi.', 'O‘zbekistonning davlat chegarasi va hududi daxlsiz va bo‘linmasdir.'] },
+    { n: '4', part: P1, chap: 'I bob. Davlat suvereniteti',
+      t: ['O‘zbekiston Respublikasining davlat tili o‘zbek tilidir.', 'O‘zbekiston Respublikasi o‘z hududida yashayotgan barcha millat va elatlarning tillari, urf-odatlari va an’analariga hurmat bilan munosabatda bo‘lishini ta’minlaydi, ularning rivojlanishi uchun zarur shart-sharoitlarni yaratadi.'] },
+    { n: '6', part: P1, chap: 'I bob. Davlat suvereniteti',
+      t: ['O‘zbekiston Respublikasining poytaxti — Toshkent shahridir.'] },
+    { n: '7', part: P1, chap: 'II bob. Demokratiya',
+      t: ['Xalq davlat hokimiyatining birdan-bir manbaidir.', 'O‘zbekiston Respublikasida davlat hokimiyati xalq manfaatlarini ko‘zlab, faqat Konstitutsiya va uning asosida qabul qilingan qonunlar vakolat bergan organlar tomonidan amalga oshiriladi.'] },
+    { n: '8', part: P1, chap: 'II bob. Demokratiya',
+      t: ['O‘zbekiston Respublikasining barcha fuqarolari millatidan qat’i nazar, O‘zbekiston xalqini tashkil etadi.'] },
+    { n: '9', part: P1, chap: 'II bob. Demokratiya',
+      t: ['Jamiyat va davlat hayotining eng muhim masalalari xalq muhokamasiga qo‘yiladi va umumxalq ovoziga — referendumga qo‘yiladi.', 'O‘zbekiston Respublikasida referendum o‘tkazish tartibi qonun bilan belgilanadi.'] },
+    { n: '11', part: P1, chap: 'II bob. Demokratiya',
+      t: ['O‘zbekiston Respublikasida davlat hokimiyati tizimi hokimiyatning qonun chiqaruvchi, ijro etuvchi va sud hokimiyatlariga bo‘linishi tamoyiliga asoslanadi.'] },
+    { n: '12', part: P1, chap: 'II bob. Demokratiya',
+      t: ['O‘zbekiston Respublikasida jamiyat hayoti siyosiy institutlar, mafkuralar va fikrlarning xilma-xilligi asosida rivojlanadi.', 'Hech qanday mafkura davlat mafkurasi sifatida o‘rnatilishi mumkin emas.'] },
+    { n: '13', part: P1, chap: 'II bob. Demokratiya',
+      t: ['O‘zbekiston Respublikasida demokratiya umuminsoniy tamoyillarga asoslanadi, ularga ko‘ra eng oliy qadriyat inson, uning hayoti, erkinligi, sha’ni, qadr-qimmati va boshqa daxlsiz huquqlaridir.', 'Demokratik huquq va erkinliklar Konstitutsiya va qonunlar bilan himoya qilinadi.'] },
+    { n: '15', part: P1, chap: 'III bob. Konstitutsiya va qonunning ustunligi',
+      t: ['O‘zbekiston Respublikasida Konstitutsiya va qonunlar mutlaq ustunlikka ega.', 'O‘zbekiston Respublikasining Konstitutsiyasi oliy yuridik kuchga va to‘g‘ridan-to‘g‘ri amal qilish xususiyatiga ega bo‘lib, mamlakatning butun hududida yagona huquqiy makonning asosini tashkil etadi.'] },
+    { n: '19', part: P2, chap: 'V bob. Umumiy qoidalar',
+      t: ['O‘zbekiston Respublikasi inson huquq va erkinliklarini xalqaro huquqning umume’tirof etilgan normalariga va ushbu Konstitutsiyaga muvofiq tan oladi va kafolatlaydi. Har kim inson huquq va erkinliklaridan tug‘ilgan paytidan boshlab foydalanadi.', 'O‘zbekiston Respublikasining barcha fuqarolari bir xil huquq va erkinliklarga ega bo‘lib, jinsi, irqi, millati, tili, dini, e’tiqodi, ijtimoiy kelib chiqishi va ijtimoiy mavqeidan qat’i nazar, qonun oldida tengdirlar.'] },
+    { n: '20', part: P2, chap: 'V bob. Umumiy qoidalar (ayrim qoidalar)',
+      t: ['Konstitutsiya va qonunlar bilan belgilangan inson huquq va erkinliklari daxlsizdir, hech kim ularni sud qarorisiz mahrum qilishga yoki cheklashga haqli emas.', 'Inson huquq va erkinliklari to‘g‘ridan-to‘g‘ri amal qiladi.', 'Qonunchilikdagi shaxs va davlat organlari o‘rtasidagi munosabatlarda yuzaga keladigan barcha qarama-qarshiliklar va noaniqliklar shaxs foydasiga talqin etiladi.'] },
+    { n: '25', part: P2, chap: 'VII bob. Shaxsiy huquq va erkinliklar',
+      t: ['Yashash huquqi har bir insonning daxlsiz huquqidir va qonun bilan muhofaza qilinadi. Inson hayotiga tajovuz qilish eng og‘ir jinoyat hisoblanadi.', 'O‘zbekiston Respublikasida o‘lim jazosi taqiqlanadi.'] },
+    { n: '26', part: P2, chap: 'VII bob. Shaxsiy huquq va erkinliklar',
+      t: ['Inson sha’ni va qadr-qimmati daxlsizdir. Hech narsa ularni kamsitish uchun asos bo‘lishi mumkin emas.', 'Hech kim qiynoqqa, zo‘ravonlikka, boshqa shafqatsiz, g‘ayriinsoniy yoki qadr-qimmatni kamsituvchi muomala va jazoga duchor etilishi mumkin emas.'] },
+    { n: '28', part: P2, chap: 'VII bob. Shaxsiy huquq va erkinliklar (dastlabki qism)',
+      t: ['Jinoyat sodir etishda ayblanayotgan har bir shaxs, uning aybi qonunda belgilangan tartibda, ochiq sud muhokamasi yo‘li bilan isbotlanmaguncha va qonuniy kuchga kirgan sud hukmi bilan aniqlanmaguncha, aybsiz hisoblanadi. Ayblanuvchiga o‘zini himoya qilish uchun barcha imkoniyatlar beriladi.'] },
+    { n: '31', part: P2, chap: 'VII bob. Shaxsiy huquq va erkinliklar (dastlabki qism)',
+      t: ['Har kim shaxsiy hayotining daxlsizligiga, shaxsiy va oilaviy sirlarga, sha’ni va qadr-qimmatining himoya qilinishiga haqli.', 'Har kim yozishmalar, telefon orqali so‘zlashuvlar, pochta, elektron va boshqa xabarlar sirining daxlsizligiga haqli. Bu huquq faqat qonunga muvofiq va sud qarori asosida cheklanishi mumkin.'] },
+    { n: '33', part: P2, chap: 'VII bob. Shaxsiy huquq va erkinliklar (dastlabki qism)',
+      t: ['Har kimga fikrlash, so‘z va e’tiqod erkinligi kafolatlanadi.', 'Har kim istalgan axborotni izlash, olish va tarqatish huquqiga ega.', 'Davlat Internetdan foydalanish imkoniyatini ta’minlash uchun shart-sharoitlar yaratadi.'] },
+    { n: '35', part: P2, chap: 'VII bob. Shaxsiy huquq va erkinliklar',
+      t: ['Har kimga vijdon erkinligi kafolatlanadi. Har kim istalgan dinga e’tiqod qilish yoki hech qaysi dinga e’tiqod qilmaslik huquqiga ega. Diniy e’tiqodni majburan singdirish yo‘l qo‘yilmaydi.'] },
+    { n: '36', part: P2, chap: 'VIII bob. Siyosiy huquqlar',
+      t: ['O‘zbekiston Respublikasining barcha fuqarolari jamiyat va davlat ishlarini boshqarishda bevosita hamda vakillar orqali ishtirok etish huquqiga ega.', 'Bu huquq o‘zini o‘zi boshqarish, referendumlar va davlat organlarini demokratik tarzda shakllantirish, shuningdek davlat organlari faoliyati ustidan jamoatchilik nazorati orqali amalga oshirilishi mumkin.'] },
+    { n: '50', part: P2, chap: 'IX bob. Iqtisodiy, ijtimoiy, madaniy va ekologik huquqlar (dastlabki qism)',
+      t: ['Har kim ta’lim olish huquqiga ega.', 'Davlat uzluksiz ta’lim tizimining, uning turli shakl va ko‘rinishlarining, davlat va nodavlat ta’lim tashkilotlarining rivojlanishini ta’minlaydi.', 'Davlat umumiy o‘rta va asosiy kasb-hunar ta’limining bepulligini kafolatlaydi. Umumiy o‘rta ta’lim majburiydir.'] },
+    { n: '54', part: P2, chap: 'X bob. Inson va fuqaro huquq va erkinliklarining kafolatlari',
+      t: ['Inson huquq va erkinliklarini ta’minlash davlatning eng oliy maqsadidir.', 'Davlat Konstitutsiya va qonunlarda mustahkamlangan inson va fuqaro huquq va erkinliklarini ta’minlaydi.'] },
+    { n: '55', part: P2, chap: 'X bob. Inson va fuqaro huquq va erkinliklarining kafolatlari (dastlabki qism)',
+      t: ['Har kim o‘z huquq va erkinliklarini qonun bilan taqiqlanmagan barcha vositalar bilan himoya qilishga haqli.', 'Har kimga o‘z huquq va erkinliklarining sud orqali himoya qilinishi kafolatlanadi. Har kim davlat organlari va boshqa tashkilotlar, ularning mansabdor shaxslarining qonunga xilof qarorlari, harakatlari yoki harakatsizligi ustidan sudga shikoyat qilishga haqli.'] },
+    { n: '58', part: P2, chap: 'X bob. Inson va fuqaro huquq va erkinliklarining kafolatlari',
+      t: ['Xotin-qizlar va erkaklar teng huquqlidir.', 'Davlat jamiyat va davlat ishlarini boshqarishda hamda ijtimoiy va davlat hayotining boshqa sohalarida xotin-qizlar va erkaklarning teng huquq va imkoniyatlarini ta’minlaydi.'] },
+    { n: '61', part: P2, chap: 'XI bob. Fuqarolarning burchlari',
+      t: ['Fuqarolar O‘zbekiston xalqining tarixiy, ma’naviy, madaniy, ilmiy va tabiiy merosini asrab-avaylashga burchlidirlar.', 'Tarixiy, ma’naviy, madaniy, ilmiy va tabiiy meros davlat tomonidan muhofaza qilinadi.'] },
+    { n: '68', part: P3, chap: 'XII bob. Jamiyatning iqtisodiy asoslari',
+      t: ['Yer, uning boyliklari, suv, o‘simlik va hayvonot dunyosi, boshqa tabiiy resurslar umummilliy boylikdir, ulardan oqilona foydalaniladi va ular davlat tomonidan muhofaza qilinadi.', 'Yer qonunda belgilangan shartlar va tartibda xususiy mulk bo‘lishi mumkin; bu uning milliy boylik sifatida oqilona foydalanilishi va muhofaza qilinishini ta’minlaydi.'] },
+    { n: '76', part: P3, chap: 'XIV bob. Oila, bolalar va yoshlar (dastlabki qism)',
+      t: ['Oila jamiyatning asosiy bo‘g‘ini bo‘lib, jamiyat va davlat muhofazasidadir.', 'Davlat oilaning to‘la rivojlanishi uchun ijtimoiy, iqtisodiy, huquqiy va boshqa shart-sharoitlarni yaratadi.'] },
+    { n: '78', part: P3, chap: 'XIV bob. Oila, bolalar va yoshlar (dastlabki qism)',
+      t: ['Bolalar ota-onasining kelib chiqishi va fuqarolik holatidan qat’i nazar, qonun oldida tengdirlar.', 'Davlat bola huquq, erkinlik va qonuniy manfaatlarining ta’minlanishi va himoya qilinishi hamda uning to‘laqonli jismoniy, ruhiy va madaniy rivojlanishi uchun eng yaxshi sharoitlarni yaratish mas’uliyatini o‘z zimmasiga oladi.'] },
+    { n: '81', part: P3, chap: 'XV bob. Ommaviy axborot vositalari (dastlabki qism)',
+      t: ['Ommaviy axborot vositalari erkindir va qonunga muvofiq faoliyat yuritadi.', 'Davlat ommaviy axborot vositalarining faoliyat yuritishi hamda axborotni izlash, olish, foydalanish va tarqatish huquqini amalga oshirishi erkinligini kafolatlaydi.'] },
+    { n: '91', part: P5, chap: 'XVIII bob. Oliy Majlis (dastlabki qism)',
+      t: ['Davlat vakillik organlarining oliy organi — qonun chiqaruvchi hokimiyatni amalga oshiruvchi O‘zbekiston Respublikasi Oliy Majlisidir.', 'O‘zbekiston Respublikasi Oliy Majlisi ikki palatadan — Qonunchilik palatasi (quyi palata) va Senatdan (yuqori palata) iborat.', 'Oliy Majlis Qonunchilik palatasi va Senatining vakolat muddati besh yildir.'] }
+  ];
+
+  /* ==========================================================
+     READER LOGIC
+     ========================================================== */
+  const reader = $('#reader'), readBtn = $('#readBtn');
+  const rPart = $('#rPart'), rNum = $('#rNum'), rWord = $('#rWord'), rChap = $('#rChap');
+  const rText = $('#rText'), rCount = $('#rCount'), rJump = $('#rJump');
+  const rLeft = $('#rLeft'), rRight = $('#rRight'), leafNext = $('#leafNext'), leafPrev = $('#leafPrev');
+  let ri = 0, rBusy = false;
+
+  ARTICLES.forEach((a, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = i === 0 ? 'Kirish' : (a.label || `${a.n}-modda`);
+    rJump.appendChild(o);
+  });
+
+  function fillReader(i) {
+    const a = ARTICLES[i];
+    rPart.textContent = a.part;
+    rNum.textContent = a.n;
+    rWord.textContent = a.word !== undefined ? a.word : '-modda';
+    rChap.textContent = a.chap;
+    rText.innerHTML = a.t.map(p => `<p>${p.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>`).join('');
+    rText.scrollTop = 0;
+    rCount.textContent = `${i + 1} / ${ARTICLES.length}`;
+    rJump.value = i;
+    $('#rPrev').disabled = i === 0;
+    $('#rNext').disabled = i === ARTICLES.length - 1;
+  }
+
+  function readerGo(i) {
+    if (rBusy || i === ri || i < 0 || i >= ARTICLES.length) return;
+    rBusy = true;
+    const dir = i > ri ? 'next' : 'prev';
+    const still = reduce;
+    const leaf = dir === 'next' ? leafNext : leafPrev;
+    if (!still) {
+      leaf.classList.remove('go'); void leaf.offsetWidth; leaf.classList.add('go');
+      rLeft.classList.add('swap'); rRight.classList.add('swap');
+    }
+    setTimeout(() => {
+      ri = i; fillReader(ri);
+      rLeft.classList.remove('swap'); rRight.classList.remove('swap');
+    }, still ? 0 : 420);
+    setTimeout(() => { leaf.classList.remove('go'); rBusy = false; }, still ? 0 : 920);
+  }
+
+  function readerOpen() { return reader.classList.contains('show'); }
+  function openReader() {
+    ri = 0; fillReader(0);
+    reader.classList.add('show'); reader.setAttribute('aria-hidden', 'false');
+    $('#rClose').focus({ preventScroll: true });
+  }
+  function closeReader() {
+    reader.classList.remove('show'); reader.setAttribute('aria-hidden', 'true');
+    readBtn.focus({ preventScroll: true });
+  }
+  function readerKeys(e) {
+    if (e.key === 'Escape') closeReader();
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') readerGo(ri + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') readerGo(ri - 1);
+    else if (e.key === 'Home') readerGo(0);
+    else if (e.key === 'End') readerGo(ARTICLES.length - 1);
+  }
+  readBtn.addEventListener('click', openReader);
+  $('#rClose').addEventListener('click', closeReader);
+  $('#rNext').addEventListener('click', () => readerGo(ri + 1));
+  $('#rPrev').addEventListener('click', () => readerGo(ri - 1));
+  rJump.addEventListener('change', () => readerGo(parseInt(rJump.value, 10)));
+  reader.addEventListener('click', e => { if (e.target === reader) closeReader(); });
+  // swipe inside the reader
+  let rx = 0;
+  reader.addEventListener('touchstart', e => { rx = e.touches[0].clientX; }, { passive: true });
+  reader.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - rx;
+    if (Math.abs(dx) > 60) readerGo(dx < 0 ? ri + 1 : ri - 1);
+  }, { passive: true });
+
+
+  /* ==========================================================
+     VIKTORINA
+     ========================================================== */
+  const QUIZ = [
+    { q: 'O‘zbekiston Konstitutsiyasi qaysi yilning 8-dekabrida qabul qilingan?', o: ['1991', '1992', '1995', '2023'], a: 1, img: 1,
+      why: '1992-yil 8-dekabrda Oliy Kengash mustaqil O‘zbekistonning birinchi Konstitutsiyasini qabul qildi.' },
+    { q: 'O‘zbekiston Respublikasining poytaxti qaysi shahar?', o: ['Samarqand', 'Buxoro', 'Toshkent', 'Xiva'], a: 2, img: 7,
+      why: '6-modda: O‘zbekiston Respublikasining poytaxti — Toshkent shahri.' },
+    { q: 'Konstitutsiyaga ko‘ra, O‘zbekistonning davlat tili qaysi?', o: ['Rus tili', 'O‘zbek tili', 'Ingliz tili', 'Tojik tili'], a: 1, img: 2,
+      why: '4-modda: davlat tili — o‘zbek tili. Shu bilan birga, boshqa millat va elatlarning tillariga hurmat ta’minlanadi.' },
+    { q: 'Davlat hokimiyati tizimi nechta hokimiyat tarmog‘iga bo‘linish tamoyiliga asoslanadi?', o: ['2 ta', '3 ta', '4 ta', '5 ta'], a: 1, img: 4,
+      why: '11-modda: qonun chiqaruvchi, ijro etuvchi va sud hokimiyatlari.' },
+    { q: 'Umumiy o‘rta ta’lim haqida Konstitutsiya nima deydi?', o: ['Pullik va ixtiyoriy', 'Bepul va majburiy', 'Faqat shaharlarda majburiy', 'Faqat maktabgacha ta’limga tegishli'], a: 1, img: 5,
+      why: '50-modda: davlat umumiy o‘rta ta’limning bepulligini kafolatlaydi, umumiy o‘rta ta’lim majburiydir.' },
+    { q: 'Yangi tahrirdagi Konstitutsiya nechta moddadan iborat?', o: ['128', '100', '155', '200'], a: 2, img: 9,
+      why: 'Moddalar soni 128 tadan 155 taga oshdi, normalar soni esa 275 tadan 434 taga.' },
+    { q: 'Yangi tahrirga ko‘ra, Prezidentning vakolat muddati necha yil?', o: ['4 yil', '5 yil', '7 yil', '10 yil'], a: 2, img: 0,
+      why: 'Vikipediya maqolasiga ko‘ra, yangi tahrirda Prezidentning vakolat muddati yetti yil bo‘ldi.' },
+    { q: 'Konstitutsiyaga ko‘ra, O‘zbekistonda qaysi jazo turi taqiqlanadi?', o: ['Jarima', 'Axloq tuzatish ishlari', 'Ozodlikdan mahrum qilish', 'O‘lim jazosi'], a: 3, img: 3,
+      why: '25-modda: O‘zbekiston Respublikasida o‘lim jazosi taqiqlanadi.' },
+    { q: 'O‘zbekiston davlat bayrog‘ida nechta yulduz tasvirlangan?', o: ['8 ta', '10 ta', '12 ta', '15 ta'], a: 2, img: 6,
+      why: 'Bayroqda yarim oy va 12 ta yulduz tasvirlangan. Hozir uni o‘zingiz ko‘rasiz.' },
+    { q: 'Davlat madhiyasining musiqasini kim yaratgan?', o: ['Mutal Burhonov', 'Abdulla Oripov', 'Yunus Rajabiy', 'Mustafo Bafoyev'], a: 0, img: 8,
+      why: 'Madhiya musiqasi muallifi — Mutal Burhonov, so‘zlari muallifi — Abdulla Oripov.' }
+  ];
+  const quiz = $('#quiz'), quizBtn = $('#quizBtn');
+  const qCount = $('#qCount'), qBar = $('#qBar'), qScore = $('#qScore'), qImg = $('#qImg');
+  const qText = $('#qText'), qOpts = $('#qOpts'), qFb = $('#qFb'), qNext = $('#qNext');
+  const qBody = $('#qBody'), qResult = $('#qResult');
+  const anthem = $('#anthem'), anthemBtn = $('#anthemBtn'), eq = $('#eq'), anthemLbl = $('#anthemLbl');
+  const ANTHEM_SRC = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent('National Anthem of Uzbekistan (Instrumental).ogg');
+  let qi = 0, qpoints = 0, qLocked = false;
+
+  function quizOpen() { return quiz.classList.contains('show'); }
+
+  function qImage(idx) {
+    const src = slides[idx] && slides[idx].querySelector('.arch-in img');
+    qImg.classList.remove('on');
+    if (src && src.classList.contains('loaded') && src.src) {
+      qImg.alt = PAGES[idx].alt;
+      qImg.onload = () => qImg.classList.add('on');
+      qImg.src = src.src;
+      if (qImg.complete) qImg.classList.add('on');
+    } else { qImg.removeAttribute('src'); qImg.alt = ''; }
+  }
+
+  function showQuestion() {
+    const Q = QUIZ[qi];
+    qLocked = false;
+    qCount.textContent = `${qi + 1} / ${QUIZ.length}`;
+    qBar.style.width = `${(qi / QUIZ.length) * 100}%`;
+    qScore.textContent = `${qpoints} ball`;
+    qText.textContent = Q.q;
+    qFb.textContent = '';
+    qNext.classList.remove('show');
+    qNext.textContent = qi === QUIZ.length - 1 ? 'Natijani ko‘rish' : 'Keyingi savol';
+    qOpts.innerHTML = '';
+    Q.o.forEach((txt, k) => {
+      const b = document.createElement('button');
+      b.className = 'q-opt'; b.type = 'button';
+      b.innerHTML = `<b>${'ABCD'[k]}</b><span></span>`;
+      b.lastChild.textContent = txt;
+      b.addEventListener('click', () => answer(k));
+      qOpts.appendChild(b);
+    });
+    qImage(Q.img);
+    PAGES[Q.img] && root.style.setProperty('--hue', PAGES[Q.img].hue);
+  }
+
+  function answer(k) {
+    if (qLocked) return; qLocked = true;
+    const Q = QUIZ[qi], btns = [...qOpts.children];
+    btns.forEach((b, i) => { b.disabled = true; if (i === Q.a) b.classList.add('right'); else if (i === k) b.classList.add('wrong'); else b.classList.add('dim'); });
+    if (k === Q.a) { qpoints++; qScore.textContent = `${qpoints} ball`; qFb.innerHTML = '<strong>To‘g‘ri!</strong> '; }
+    else qFb.innerHTML = '<strong>Noto‘g‘ri.</strong> ';
+    qFb.appendChild(document.createTextNode(Q.why));
+    qNext.classList.add('show');
+    qNext.focus({ preventScroll: true });
+  }
+
+  function nextQuestion() {
+    if (!qLocked) return;
+    if (qi === QUIZ.length - 1) return showResult();
+    qi++; showQuestion();
+  }
+
+  function startQuiz() {
+    qi = 0; qpoints = 0;
+    qBody.hidden = false; qResult.hidden = true; $('.q-top').style.display = '';
+    stopAnthem(); stopFlag();
+    showQuestion();
+    quiz.classList.add('show'); quiz.setAttribute('aria-hidden', 'false');
+  }
+  function closeQuiz() {
+    quiz.classList.remove('show'); quiz.setAttribute('aria-hidden', 'true');
+    stopAnthem(); stopFlag();
+    quizBtn.focus({ preventScroll: true });
+  }
+
+  /* ---------- result: waving flag + anthem ---------- */
+  function showResult() {
+    qBar.style.width = '100%';
+    qBody.hidden = true; $('.q-top').style.display = 'none'; qResult.hidden = false;
+    $('#qBig').innerHTML = `${qpoints}<small> / ${QUIZ.length}</small>`;
+    $('#qMsg').textContent = qpoints >= 9 ? 'Ajoyib natija! Siz Konstitutsiyani juda yaxshi bilasiz. Bayroq hilpiramoqda, madhiya yangramoqda.'
+      : qpoints >= 6 ? 'Yaxshi natija! Kitobni yana varaqlab, qolgan moddalarni ham o‘qib ko‘ring.'
+      : 'Hammasi oldinda. Kitobdagi moddalarni o‘qib chiqib, viktorinani yana bir bor sinab ko‘ring.';
+    startFlag(); playAnthem();
+  }
+
+  function playAnthem() {
+    anthemLbl.textContent = 'O‘zbekiston Respublikasi Davlat madhiyasi';
+    if (!anthem.src) anthem.src = ANTHEM_SRC;
+    anthem.currentTime = 0;
+    const p = anthem.play();
+    if (p && p.catch) p.catch(() => { anthemLbl.textContent = 'Madhiyani yoqish uchun tugmani bosing'; setAnthemUI(false); });
+    setAnthemUI(true);
+  }
+  function stopAnthem() { try { anthem.pause(); } catch (e) {} setAnthemUI(false); }
+  function setAnthemUI(on) { eq.classList.toggle('off', !on); anthemBtn.textContent = on ? '❚❚' : '▶'; }
+  anthem.addEventListener('ended', () => setAnthemUI(false));
+  anthem.addEventListener('error', () => { anthemLbl.textContent = 'Madhiya audiosi yuklanmadi (internetni tekshiring)'; setAnthemUI(false); });
+  anthemBtn.addEventListener('click', () => { if (anthem.paused) { anthem.play().then(() => setAnthemUI(true)).catch(() => {}); } else stopAnthem(); });
+
+  // --- the flag: drawn flat once, then sliced and rippled every frame ---
+  const flagCv = $('#flagCv'), fctx = flagCv.getContext('2d');
+  const FW = 600, FH = 300, off = document.createElement('canvas');
+  off.width = FW; off.height = FH;
+  (function drawFlat() {
+    const g = off.getContext('2d');
+    const blue = '#0099b5', red = '#ce1126', green = '#1eb53a';
+    g.fillStyle = blue;  g.fillRect(0, 0, FW, FH * .325);
+    g.fillStyle = red;   g.fillRect(0, FH * .325, FW, FH * .02);
+    g.fillStyle = '#ffffff'; g.fillRect(0, FH * .345, FW, FH * .31);
+    g.fillStyle = red;   g.fillRect(0, FH * .655, FW, FH * .02);
+    g.fillStyle = green; g.fillRect(0, FH * .675, FW, FH * .325);
+    // crescent
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(66, 49, 29, 0, 6.2832); g.fill();
+    g.fillStyle = blue;   g.beginPath(); g.arc(76, 49, 25, 0, 6.2832); g.fill();
+    // 12 stars: rows of 3, 4, 5
+    const star = (cx, cy, r) => {
+      g.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .42 : r;
+        g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr);
+      }
+      g.closePath(); g.fillStyle = '#fff'; g.fill();
+    };
+    [[3, 22, 126], [4, 48, 117], [5, 74, 108]].forEach(([n, y, x0]) => { for (let i = 0; i < n; i++) star(x0 + i * 19, y, 7.2); });
+  })();
+
+  let flagRaf = 0;
+  function startFlag() {
+    cancelAnimationFrame(flagRaf);
+    const SL = 3, AMP = reduce ? 2 : 15;
+    const loop = t => {
+      flagRaf = requestAnimationFrame(loop);
+      fctx.clearRect(0, 0, flagCv.width, flagCv.height);
+      for (let x = 0; x < FW; x += SL) {
+        const u = x / FW, k = .024, w = t * .0042;
+        const ph = x * k - w;
+        const dy = 26 + AMP * u * Math.sin(ph) + 4 * u * Math.sin(x * .055 - t * .0031);
+        const slope = Math.cos(ph) * u;                       // used for light and shade
+        fctx.drawImage(off, x, 0, SL, FH, x, dy, SL, FH);
+        fctx.fillStyle = slope > 0 ? `rgba(0,0,0,${slope * .32})` : `rgba(255,255,255,${-slope * .2})`;
+        fctx.fillRect(x, dy, SL, FH);
+      }
+    };
+    flagRaf = requestAnimationFrame(loop);
+  }
+  function stopFlag() { cancelAnimationFrame(flagRaf); }
+
+  quizBtn.addEventListener('click', startQuiz);
+  $('#qClose').addEventListener('click', closeQuiz);
+  $('#qHome').addEventListener('click', () => { closeQuiz(); closeFinish(); setTimeout(() => go(0), 500); });
+  $('#qAgain').addEventListener('click', startQuiz);
+  qNext.addEventListener('click', nextQuestion);
+
+  nextBtn.addEventListener('click', next);
+  backBtn.addEventListener('click', back);
+  restartBtn.addEventListener('click', () => { closeFinish(); setTimeout(() => go(0), 400); });
+
+  addEventListener('keydown', e => {
+    if (quizOpen()) {
+      if (e.key === 'Escape') closeQuiz();
+      else if (!qBody.hidden && '1234'.includes(e.key) && e.key) answer(parseInt(e.key, 10) - 1);
+      else if ((e.key === 'Enter' || e.key === 'ArrowRight') && !qBody.hidden && qLocked) { e.preventDefault(); nextQuestion(); }
+      return;
+    }
+    if (readerOpen()) { if (e.target.tagName !== 'SELECT') readerKeys(e); return; }
+    if (finish.classList.contains('show')) { if (e.key === 'Escape') closeFinish(); return; }
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': back(); break;
+      case ' ': if (document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); next(); } break;
+      case 'Home': go(0); break;
+      case 'End': go(N - 1); break;
+    }
+  });
+
+  // mouse wheel
+  let wheelLock = 0;
+  addEventListener('wheel', e => {
+    const now = performance.now();
+    if (finish.classList.contains('show') || readerOpen() || quizOpen() || now < wheelLock || Math.abs(e.deltaY) < 30) return;
+    wheelLock = now + 1100;
+    e.deltaY > 0 ? next() : back();
+  }, { passive: true });
+
+  // touch swipe
+  let tx = 0, ty = 0;
+  stage.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) dx < 0 ? next() : back();
+  }, { passive: true });
+
+  /* ==========================================================
+     PARALLAX (pointer + a slow idle drift so touch screens move too)
+     ========================================================== */
+    let tpx = 0, tpy = 0, px = 0, py = 0;
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    tpx = (e.clientX / innerWidth - .5) * 2;
+    tpy = (e.clientY / innerHeight - .5) * 2;
+  }, { passive: true });
+
+  /* ==========================================================
+     PARTICLES — drifting, glowing, depth-sorted by size
+     ========================================================== */
+  const cvs = $('#particles'), ctx = cvs.getContext('2d');
+  let W = 0, H = 0, DPR = 1, parts = [];
+
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cvs.width = W * DPR; cvs.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const count = reduce ? 18 : Math.round(Math.min(90, Math.max(34, (W * H) / 20000)));
+    parts = Array.from({ length: count }, () => spawn(true));
+  }
+  function spawn(anywhere) {
+    const z = .25 + Math.random() * .75;               // depth
+    return {
+      x: Math.random() * W, y: anywhere ? Math.random() * H : H + 20,
+      z, r: .6 + z * 2.4, vy: -(.08 + z * .38), vx: (Math.random() - .5) * .18,
+      ph: Math.random() * 6.28, tw: .6 + Math.random() * 1.4, gold: Math.random() < .28
+    };
+  }
+  addEventListener('resize', resize);
+
+  let hueNow = 215, frameN = 0;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+
+    // smooth parallax
+    const idleX = reduce ? 0 : Math.sin(t / 5200) * .35, idleY = reduce ? 0 : Math.cos(t / 6400) * .25;
+    px += ((tpx + idleX) - px) * .05;
+    py += ((tpy + idleY) - py) * .05;
+    root.style.setProperty('--px', px.toFixed(3));
+    root.style.setProperty('--py', py.toFixed(3));
+
+    if (++frameN % 20 === 0) {
+      const v = parseFloat(getComputedStyle(root).getPropertyValue('--hue'));
+      if (!isNaN(v)) hueNow = v;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      p.y += p.vy; p.x += p.vx + Math.sin(t / 2400 + p.ph) * .12;
+      if (p.y < -20 || p.x < -20 || p.x > W + 20) Object.assign(p, spawn(false));
+      const a = (.35 + .65 * Math.abs(Math.sin(t / 1000 * p.tw + p.ph))) * (.25 + p.z * .6);
+      const x = p.x + px * p.z * 26, y = p.y + py * p.z * 18;
+      const h = p.gold ? 44 : hueNow + 25;
+      ctx.fillStyle = `hsla(${h},90%,80%,${a * .16})`;
+      ctx.beginPath(); ctx.arc(x, y, p.r * 4.2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `hsla(${h},95%,88%,${a})`;
+      ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ==========================================================
+     START
+     ========================================================== */
+  resize();
+  requestAnimationFrame(frame);
+  const introScreen = $('#introScreen');
+  const introEnter = $('#introEnter');
+  let introStarted = false;
+  function startJourney() {
+    if (introStarted) return;
+    introStarted = true;
+    introScreen.classList.add('hide');
+    setTimeout(() => { introScreen?.remove(); go(0); }, 520);
+  }
+  introEnter.addEventListener('click', startJourney);
+  const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsReady, new Promise(r => setTimeout(r, 1400))]).then(() => {
+    setTimeout(startJourney, 3100);
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const uzbekPlaces = [
+    "https://timekonsulting.org/tour-uzbekistan.jpg",
+    "https://visiter-ouzbekistan.fr/images/ouzbekistan-7-jours.webp",
+    "https://uzembassy.ae/uzbekistan/heritage.jpg",
+    "https://cdn.uza.uz/2025/04/16/21/03/ZJupCXAZnWctjtJ7jyyL54l926noK7O8_front.png",
+    "https://world-travel.uz/uploads/files/infos/1014/big_%D0%9A%D0%B0%D0%BB%D0%BB%D0%B0%D0%B6%20211.jpg"
+  ];
+  const shuffled = uzbekPlaces.slice().sort(() => Math.random() - 0.5);
+  document.querySelectorAll(".bg-photo").forEach(group => {
+    group.querySelectorAll(".bg-photo-layer").forEach((layer, index) => {
+      layer.style.backgroundImage = `url("${shuffled[index % shuffled.length]}")`;
+      layer.style.backgroundSize = "cover";
+      layer.style.backgroundPosition = "center";
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
